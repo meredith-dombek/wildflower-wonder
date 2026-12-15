@@ -20,13 +20,16 @@ Built one step at a time so each can be seen and approved. The whole brief is in
 - [ ] Owner: look at Home and say what to change
 
 ### Step 2: Shop and product page
-- [ ] Nine page-preview mockups for My Little Nature Explorer Pack (labelled as mockups)
-- [ ] Shop page: search, the five categories, honest empty shelves
-- [ ] Product detail page template (digital and physical)
+- [x] Nine page-preview mockups for My Little Nature Explorer Pack (labelled as mockups) (2026-12-07)
+- [x] Shop page: search, the five categories, honest empty shelves (2026-12-07)
+- [x] Product detail page template (digital and physical) (2026-12-07)
+- [X] Owner: look at the product page and say what to change
 
 ### Step 3: The other pages
-- [ ] About (no invented biography), FAQ (marked policy placeholders), Free Resources, Contact, 404
-- [ ] Owner: policies (returns, shipping, classroom use), and anything personal for About
+- [x] About (no invented biography), FAQ (marked policy placeholders), Free activities, Contact: seed packets (2026-12-09)
+- [x] Owner: look at About, FAQ, Free activities and Contact and say what to change: owner story on About (2026-12-11)
+- [x] 404 page: seed packets back to Home, Shop and Free activities (2026-12-11)
+- [x] Owner: classroom use and refunds policies, business email on Contact; kit shipping stays undecided until kits exist (2026-12-14)
 
 ### Step 4: Cart
 - [ ] Cart saved on the visitor's device; can't hold anything that isn't for sale

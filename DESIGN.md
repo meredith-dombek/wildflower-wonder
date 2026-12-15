@@ -71,6 +71,10 @@ rounded:
   tab: "17px 22px 15px 24px"
   tab-small: "13px 17px 12px 18px"
   scrap: "46% 54% 50% 50% / 52% 48% 54% 46%"
+  table-top: "14px 18px 7px 8px"
+  tray: "12px 16px 8px 11px"
+  name-card: "7px 11px 8px 13px"
+  lens: "50%"
 spacing:
   gutter: "1.25rem"
   band: "clamp(3rem, 2rem + 4.5vw, 6rem)"
@@ -84,6 +88,29 @@ components:
     textColor: "{colors.brown}"
     rounded: "{rounded.tab}"
     padding: ".6rem 1.5rem .7rem"
+  table-top:
+    backgroundColor: "{colors.tan}"
+    rounded: "{rounded.table-top}"
+  tray:
+    backgroundColor: "{colors.sage}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.tray}"
+    padding: "1rem 1rem 3rem"
+  tray-pencil:
+    backgroundColor: "{colors.paper}"
+    rounded: "{rounded.tray}"
+    padding: "1rem 1rem 3rem"
+  name-card:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.name-card}"
+    padding: ".9rem 1.1rem 1.05rem"
+  search-lens:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    typography: "{typography.slogan}"
+    rounded: "{rounded.lens}"
+    padding: "2.3rem clamp(2.4rem, 1rem + 4vw, 4.4rem) 2.6rem"
 ---
 
 # Design System: Wildflower & Wonder
@@ -109,6 +136,7 @@ inside illustrations (bees, flower centers).
 **The Whole Sheet Rule.** Color covers a whole band. Never scatter it as small accents on cream.
 
 **The Reading Rule.** Text is ink, moss, brown or rose-deep on light sheets and cream on moss or soil. Sage, rose and tan are sheets, never text.
+Sage is not light enough for brown or rose-deep: text on a sage piece is ink or moss-deep.
 
 ## Typography
 
@@ -118,7 +146,11 @@ carries everything else: 18px for reading, never below 16px for captions and lab
 ## Layout
 
 A 74rem column inside full-width bands. Headings sit left, with offset or staggered content beside them. At 899px
-bands become one column; at 759px the header becomes a menu and scenes swap to their tall drawings.
+bands become one column; at 959px the header becomes a menu; at 759px scenes swap to their tall drawings.
+The Shop's nature table is wider, up to 82rem. Below 1200px it folds to two columns; at 480px it becomes one,
+with each empty shelf as a single row.
+A product's page is one journal column up to 62rem, its page list in the right margin. At 899px the list hides,
+the column narrows to 42rem and every entry stacks, page above its words.
 
 ## Elevation & Depth
 
@@ -132,12 +164,37 @@ Corners are uneven, as if cut by hand: each box mixes four of the `cut-*` steps,
 
 - **Band** (`.band` + `.edge-a|b|c`): set `--band` to a sheet color. Grain sits under a 60% wash so text stays clear.
 - **Tab** (`.tab`): the one primary action. Lifts 3px and turns -1.2 degrees on hover.
-- **Pencil tab** (`.tab-pencil`): a status, not a button. Marks what can't be bought yet.
+- **Pencil tab** (`.tab-pencil`): a status, not a button. Marks what can't be bought yet. On a sage piece it gets a paper fill.
 - **Scrap**: an uneven cream round holding one piece.
 - **The hunt** (`components/Meadow.tsx`): five hidden creatures fly to their outlines. Home only; once per site.
-- **Shelf**: a plant on a hill with its label on the hill. Pencil shelves paint themselves in on hover.
+- **Shelf** (Home): a plant on a hill with its label on the hill. Pencil shelves paint themselves in on hover.
+- **Nature table** (`app/shop/`): the Shop. A tan table top with a brown front edge stands on the rose-pale band, and
+  its legs reach down into the grass of the sage band below. It holds one tray per shelf. A tray with something in it
+  is painted sage and twice as wide, with the shelf's plant behind the cover. An empty shelf is a dashed pencil tray
+  on paper with the pencil plant. The table keeps its size while a search hides trays.
+- **Name card**: a folded paper card standing in front of each tray, its back flap showing just above, tilted a
+  little and alternately. An empty shelf's card is dashed pencil with no shadow. The card comes before its tray in the
+  page, so the shelf's name is read before what is on it.
+- **Magnifier search**: a brown grain ring with a handle around a paper lens. The question is in the slogan lettering;
+  the field is a pencil writing line. It searches through the page address (`?q=`), so it works without JavaScript.
+- **Field journal** (`app/shop/[slug]/`): a product's page. Ruled paper with a rose margin line and brown spiral rings;
+  every block is a whole number of 1.8rem rules tall, so writing sits on the lines. The cover and each page are held by
+  tan washi tape at a small tilt, sides alternating. A fact the owner hasn't decided (kit shipping) is a dashed pencil note.
+- **Page list**: a pencil circle per page beside the journal that colors in rose once the reader reaches that page.
+  On a phone it becomes a small row of dots stuck to the bottom of the screen. Without scroll timelines the circles stay pencil.
+- **Seed packet** (`components/Packets.tsx`): About, FAQ, Free activities, Contact and the 404 page. The title sits on the cream sky;
+  the packets stand in the sage band, the first row rising over its scissor edge. A packet is paper, tan-pale or
+  rose-pale stock with a darker folded flap on top, a painted piece, a Caprasimo title and its words below a dashed rule.
+  Widths, stocks and tilts vary; the first packet leads, wider. On FAQ and Free a packet turns over (`<details>`): it
+  widens, the painting goes and the back's words slide up. Not real or not decided yet is a pencil packet: dashed brown
+  outline, pencil art, a pencil tab. At 1099px the lead takes its own row and the rest stand three across; at 599px one column.
+  A long read (`wide`, the owner's story on About) stands on its own row, 39rem wide, tilted half as much, its words in
+  short paragraphs with an optional sign-off in rose-deep Caprasimo.
+- **Viewer**: a page lifted off the journal over the meadow dimmed to moss, with Previous, Next and Close; arrow keys
+  step, Esc closes and returns to the last page viewed. Items without a picture are skipped.
 
-Motion is lift, small turn, settle, with `cubic-bezier(.16, 1, .3, 1)`. Only the bee loops. Reduced motion swaps states instantly.
+Motion is lift, small turn, settle, with `cubic-bezier(.16, 1, .3, 1)`. Only the bee loops. After a search the matching
+trays settle back onto the table one after another, 90ms apart. Reduced motion swaps states instantly.
 
 ## Do's and Don'ts
 

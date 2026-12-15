@@ -57,7 +57,7 @@ export function Meadow() {
           <div className={s.words}>
             <p className={s.slogan}>{site.slogan}</p>
             <p>{home.welcome}</p>
-            <a className="tab" href="#shop">{home.shopButton}</a>
+            <Link className="tab" href="/shop">{home.shopButton}</Link>
           </div>
         </div>
         <div className={s.front} ref={meadow}>

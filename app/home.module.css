@@ -12,6 +12,7 @@
 .inside { columns: 2; column-gap: 2.5rem; counter-reset: page; }
 .inside li { break-inside: avoid; display: flex; gap: .8rem; padding-block: .3rem; line-height: 1.4; counter-increment: page; }
 .inside li::before { content: counter(page); flex: none; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 46% 54% 50% 50% / 52% 48% 54% 46%; background: var(--paper); color: var(--moss); font-weight: 700; font-size: 1rem; }
+.seeInside { justify-self: start; margin-top: .4rem; }
 
 .shop { --band: var(--rose-pale); padding-bottom: 0; }
 .shopHead { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1rem 4rem; align-items: end; }

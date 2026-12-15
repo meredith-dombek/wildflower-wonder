@@ -1,12 +1,14 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { site } from "@/content/site";
 import s from "./SiteHeader.module.css";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const path = usePathname();
   return (
     <header className={s.header} onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
       <div className={`wrap ${s.row}`}>
@@ -20,7 +22,7 @@ export function SiteHeader() {
         <nav id="site-menu" aria-label="Main" className={s.nav} data-open={open}>
           <ul>
             {site.menu.map((m) => (
-              <li key={m.href}><Link href={m.href} onClick={() => setOpen(false)}>{m.label}</Link></li>
+              <li key={m.href}><Link href={m.href} aria-current={m.href === path ? "page" : undefined} onClick={() => setOpen(false)}>{m.label}</Link></li>
             ))}
           </ul>
         </nav>

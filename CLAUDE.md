@@ -27,6 +27,16 @@ language and keep everything they edit in `content/` and `app/theme.css`. Built 
   Current state / Next step / Watch out for. Under ~30 lines. A Stop hook blocks
   finishing until you do.
 - Handoff is short-term. Status lives in `PLAN.md`; decisions in `docs/decisions.md`.
+- **Planning split (pstack within a task, agent-kit between sessions):** pstack plans and runs
+  each task (playbook checklist, design sketch, `decisions.tsv`; its `todo.md`, `decisions.tsv`
+  and `.audit/` stay uncommitted). Before the handoff, copy what lasts into the committed files:
+  status into `PLAN.md`, settled choices into `docs/decisions.md`, the next step into the
+  handoff. pstack's pause/resume notes don't replace the handoff.
+- **Small phases:** build one `PLAN.md` checklist item per session. Each item is small enough
+  to finish in one session and leaves the repo working (build green); split a bigger one
+  before starting it. Phase headings in `PLAN.md` just group items. Finish the item, update
+  `PLAN.md` and the handoff, then stop and report. Don't start the next item until the user
+  says so. pstack plans inside the current item, not the whole project.
 
 ## Source of truth — read these for fundamentals
 
@@ -47,7 +57,7 @@ language and keep everything they edit in `content/` and `app/theme.css`. Built 
 ## Commands
 
 - `npm run dev`: preview at http://localhost:3000 · `npm run build` · `npm run lint` · `npm run typecheck`
-- `npm run check`: lint and build, what the Stop hook runs. No tests yet.
+- `npm test`: the Shop search test (`lib/*.test.mjs`, plain `node --test`) · `npm run check`: lint, test and build, what the Stop hook runs.
 - Redraw art: `npm install --no-save puppeteer-core`, then `node art/render.mjs [name]`, `art/title.mjs` or
   `art/mockups.mjs`. Then embed provenance with `impeccable embed-prompt` (see `art/README.md`).
 
@@ -66,6 +76,10 @@ language and keep everything they edit in `content/` and `app/theme.css`. Built 
   until you do (`UI_SKILL` / `UI_PATHS` in `.claude/agent-kit.conf`). Impeccable's detector then
   scans each edit and the whole session at the end; fix what it finds, or record a deliberate
   exception with `impeccable hooks ignore-value` and a reason.
+- **UI precedence (Impeccable over ponytail and pstack):** on UI work, Impeccable's standards
+  win over ponytail's minimalism and pstack's clean-up reviews. Keep states, accessibility,
+  motion and design-system tokens even when they look like extra code. ponytail's "do less"
+  applies to logic and abstractions, not to the finished UI.
 - No secrets in git. Never Read/Edit `.env*`; never print keys.
 - No remote actions unasked: no deploys, workflow runs, pushes or tags. Give Derek the commands.
   Derek's zsh breaks on `# ...` comments in pasted commands.

@@ -1,0 +1,91 @@
+/* Seed packets planted in the meadow: a painted front, plain words on the back. */
+
+/* How far the first row of packets rises out of the grass into the sky. */
+.head, .bed { --rise: clamp(4.5rem, 2.5rem + 5vw, 8rem); }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 1rem clamp(2rem, 5vw, 5rem); align-items: end; padding-block: clamp(6.5rem, 5rem + 4vw, 8.5rem) calc(var(--rise) + clamp(1.5rem, 1rem + 1.5vw, 2.5rem)); }
+.head h1 { font-size: clamp(2.1rem, 1.2rem + 3.9vw, 4.4rem); color: var(--moss); }
+.head p { max-width: 40ch; }
+
+.bed { --band: var(--sage); display: flow-root; padding-block: 0 1.5rem; } /* flow-root: the row rises out of the band instead of dragging it up */
+/* The first row stands with its feet in the grass and its tops up in the sky. */
+.row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 2.4rem 1.8rem; margin-top: calc(-1 * var(--rise)); }
+
+.packet {
+  --stock: var(--paper);
+  --tilt: -1.6deg;
+  position: relative;
+  flex: 1 1 13.5rem;
+  max-width: 17rem;
+  padding: 1.9rem 1.4rem 1.4rem;
+  border-radius: 8px 12px 7px 13px;
+  background: linear-gradient(color-mix(in srgb, var(--stock) 82%, transparent) 0 0), url("/art/grain.webp"), var(--stock);
+  box-shadow: 0 3px 6px rgb(63 44 33 / .2), 0 14px 26px rgb(63 44 33 / .2);
+  rotate: var(--tilt);
+  transition: rotate .5s cubic-bezier(.16, 1, .3, 1), translate .5s cubic-bezier(.16, 1, .3, 1), box-shadow .5s cubic-bezier(.16, 1, .3, 1), flex-basis .5s cubic-bezier(.16, 1, .3, 1);
+}
+/* The folded-over top of the packet. */
+.packet::before { content: ""; position: absolute; inset: 0 0 auto; height: 1.15rem; border-radius: 8px 12px 0 0; background: color-mix(in srgb, var(--stock) 84%, var(--brown)); box-shadow: 0 2px 2px rgb(63 44 33 / .14); }
+.packet:nth-child(3n + 2) { --stock: var(--tan-pale); --tilt: 1.3deg; flex-basis: 12.5rem; border-radius: 12px 7px 13px 8px; }
+.packet:nth-child(3n + 3) { --stock: var(--rose-pale); --tilt: -.8deg; flex-basis: 14.5rem; border-radius: 7px 13px 11px 8px; }
+.packet:nth-child(4n + 4) { --tilt: 2deg; }
+
+.front { display: grid; gap: .7rem; justify-items: start; }
+.art { width: 100%; height: 8.5rem; object-fit: contain; object-position: left bottom; }
+.packet h2 { font-size: clamp(1.3rem, 1.15rem + .6vw, 1.6rem); line-height: 1.15; color: var(--moss-deep); }
+.tag { min-height: 2.6rem; padding: .3rem 1rem .4rem; font-size: 1rem; white-space: nowrap; }
+.back { max-width: 36rem; margin-top: 1rem; padding-top: .9rem; border-top: 2px dashed color-mix(in srgb, var(--brown) 55%, transparent); }
+.back > * + * { margin-top: .7rem; }
+
+/* Not real or not decided yet: the packet's outline in pencil. */
+.packet[data-pencil="true"] { --stock: var(--paper); border: 2px dashed var(--brown); box-shadow: none; }
+.packet[data-pencil="true"]::before { background: none; border-bottom: 2px dashed var(--brown); box-shadow: none; }
+
+/* A packet that turns over: tap the front, it widens, and the back slides up into view. */
+.packet[data-turn] summary { list-style: none; cursor: pointer; border-radius: 8px; }
+.packet[data-turn] summary::-webkit-details-marker { display: none; }
+.hint { display: inline-flex; align-items: center; min-height: 44px; color: var(--rose-deep); font-weight: 700; text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: .09em; }
+.hint[data-when="open"], details[open] .hint[data-when="closed"] { display: none; }
+details[open] .hint[data-when="open"] { display: inline-flex; }
+.packet[data-turn]:has(summary:hover) { translate: 0 -4px; rotate: 0deg; box-shadow: 0 6px 10px rgb(63 44 33 / .2), 0 22px 34px rgb(63 44 33 / .2); }
+.packet[data-pencil="true"]:has(summary:hover) { box-shadow: none; }
+/* A long read stands on its own row, wide enough for paragraphs, tilted less. */
+.packet[data-wide] { flex-basis: 100%; max-width: 39rem; rotate: calc(var(--tilt) / 2); }
+.packet[data-wide] .back { margin-top: 1.2rem; }
+.packet[data-wide] .back > * + * { margin-top: 1rem; }
+/* The first packet leads the row, wider; so does any packet turned over. */
+.packet:first-child, .packet:has(details[open]) { flex-basis: 25rem; max-width: 28rem; rotate: calc(var(--tilt) / 2); }
+details[open] .art { display: none; }
+details[open] .back { animation: settle .55s cubic-bezier(.16, 1, .3, 1); }
+@keyframes settle { from { translate: 0 .8rem; opacity: .3; } }
+
+/* What a back can hold: plain words, a list of steps, a "you need" line, a link. */
+.back ol { counter-reset: step; display: grid; gap: .55rem; }
+.back ol li { counter-increment: step; display: grid; grid-template-columns: 1.8rem 1fr; }
+.back ol li::before { content: counter(step); font-family: var(--font-display), Georgia, serif; font-size: 1.3rem; line-height: 1.3; color: var(--rose-deep); }
+.back :global(.meta) { color: var(--brown); }
+.back :global(.meta) b { color: var(--ink); }
+/* The owner’s sign-off under their story, in the brand lettering. */
+.back :global(.signoff) { padding-top: .3rem; font-family: var(--font-display), Georgia, serif; font-size: clamp(1.15rem, 1.05rem + .4vw, 1.35rem); line-height: 1.3; color: var(--rose-deep); text-wrap: balance; }
+.back :global(.link) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+
+/* Words in the grass under the packets. Sage is too dark for rose links, so they turn moss-deep. */
+.after { display: grid; gap: .4rem; margin-top: clamp(2.5rem, 2rem + 2vw, 4rem); color: var(--ink); }
+.after a { color: var(--moss-deep); font-weight: 700; }
+.after :focus-visible { outline-color: var(--moss-deep); }
+
+@media (max-width: 899px) {
+  .head { grid-template-columns: 1fr; align-items: start; }
+}
+/* Tablets: the lead packet gets its own row, the rest stand three to a row. */
+@media (min-width: 600px) and (max-width: 1099px) {
+  .packet, .packet:nth-child(n) { flex-basis: calc((100% - 3.6rem) / 3); max-width: none; }
+  .packet:first-child, .packet:has(details[open]) { flex-basis: 100%; max-width: none; }
+  .packet[data-wide] { flex-basis: 100%; max-width: 39rem; }
+}
+@media (max-width: 599px) {
+  .row { flex-direction: column; align-items: stretch; gap: 1.6rem; }
+  .packet, .packet:nth-child(n) { flex-basis: auto; max-width: none; --tilt: -.6deg; }
+  .packet:nth-child(even) { --tilt: .6deg; }
+  .packet:first-child, .packet:has(details[open]), .packet[data-wide] { flex-basis: auto; max-width: none; }
+  .art { height: 7rem; }
+}

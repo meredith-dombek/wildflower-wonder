@@ -17,7 +17,7 @@ export function SiteFooter() {
             <p className={s.place}>{site.place}</p>
           </div>
           <nav aria-label="Footer">
-            <ul>{site.menu.map((m) => <li key={m.href}><Link href={m.href}>{m.label}</Link></li>)}</ul>
+            <ul>{[...site.menu, ...site.footerOnly].map((m) => <li key={m.href}><Link href={m.href}>{m.label}</Link></li>)}</ul>
           </nav>
         </div>
       </div>

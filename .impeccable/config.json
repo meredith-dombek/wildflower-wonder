@@ -5,5 +5,29 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          "art/mockups.mjs"
+        ],
+        "createdAt": "2026-12-07T15:28:39.371Z",
+        "reason": "art/mockups.mjs lays out print pages (100px per inch) and the cover that are rendered to images; the web type ramp in DESIGN.md does not apply to them"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "app/shop/shop.module.css"
+        ],
+        "createdAt": "2026-12-07T16:12:51.336Z",
+        "reason": "agent: the flagged line is the search field's pencil writing line (.line input), a square-cornered field with border-radius 0 inside the magnifier lens, not an accent bar on a rounded card"
+      }
+    ]
   }
 }

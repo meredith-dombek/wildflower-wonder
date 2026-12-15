@@ -1,0 +1,109 @@
+/* The shop is a nature table standing in the meadow: one tray per shelf, a name card in front of each. */
+
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 37.5rem); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(6.5rem, 5rem + 4vw, 8.5rem) clamp(2.5rem, 1.5rem + 2.5vw, 4rem); }
+.words { display: grid; gap: 1rem; }
+.words h1 { font-size: clamp(2.1rem, 1.2rem + 3.9vw, 4.4rem); color: var(--moss); }
+.words p { max-width: 34ch; }
+
+/* The search is a brown paper magnifying glass: ring, lens, handle. */
+/* Narrower than its column by the handle's reach, so the handle never pokes past the screen edge. */
+.glass { position: relative; justify-self: end; width: min(100% - 2.6rem, 35rem); margin-right: 2.6rem; padding: .85rem; border-radius: 50%; background: var(--brown) url("/art/grain.webp"); box-shadow: 0 4px 8px rgb(63 44 33 / .25), 0 18px 32px rgb(63 44 33 / .22); rotate: -1.5deg; }
+.glass::after { content: ""; position: absolute; z-index: -1; right: -2.9rem; bottom: 1.2rem; width: 7rem; height: 1.7rem; border-radius: 12px 16px 14px 11px; background: inherit; rotate: 34deg; box-shadow: 0 8px 14px rgb(63 44 33 / .22); }
+.lens { display: grid; gap: .6rem; padding: 2.3rem clamp(2.4rem, 1rem + 4vw, 4.4rem) 2.6rem; border-radius: 50%; background: linear-gradient(rgb(255 251 241 / .8) 0 0), url("/art/grain.webp"), var(--paper); }
+.lens label { font-family: var(--font-display), Georgia, serif; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem); line-height: 1.2; color: var(--rose-deep); text-wrap: balance; }
+.line { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem 1rem; }
+.line input { flex: 1 1 10rem; min-width: 0; min-height: 3rem; padding: .3rem .2rem; border: 0; border-bottom: 3px solid var(--brown); border-radius: 0; background: transparent; color: var(--ink); font: inherit; }
+.line input::placeholder { color: var(--brown); }
+
+/* The legs are drawn by the grass band below, so they can stand in it; both bands need their length. */
+.room, .ground { --legs: calc(4vw + clamp(3rem, 2rem + 3vw, 5rem)); }
+.room { --band: var(--rose-pale); padding-block: clamp(1.5rem, 1rem + 2vw, 2.5rem) calc(3rem + var(--legs)); }
+.status { width: min(100% - 2.5rem, 74rem); max-width: none; margin-inline: auto; }
+.status:not(:empty) { margin-bottom: 2.5rem; font-weight: 700; }
+.status a { color: var(--ink); white-space: nowrap; }
+
+/* Trays stand at the back of the table, cards in front; subgrid keeps every tray and card in line. */
+.table { position: relative; display: grid; grid-template-columns: repeat(var(--units), minmax(0, 1fr)); grid-template-rows: auto auto; column-gap: clamp(1rem, 2vw, 1.8rem); width: min(100% - 5rem, 82rem); min-height: 7rem; margin-inline: auto; }
+.top { position: absolute; z-index: 0; grid-area: 2 / 1 / 3 / -1; inset: -3.5rem -2rem -1.6rem; border-radius: 14px 18px 7px 8px; background: linear-gradient(color-mix(in srgb, var(--tan) 55%, transparent) 0 0), url("/art/grain.webp"), var(--tan); }
+.top::after { content: ""; position: absolute; inset: 100% 0 auto; height: 1.4rem; border-radius: 0 0 11px 13px; background: var(--brown) url("/art/grain.webp"); box-shadow: 0 12px 22px rgb(63 44 33 / .3); }
+
+.tray { position: relative; z-index: 1; display: grid; grid-row: span 2; grid-template-rows: subgrid; scroll-margin-top: 2rem; }
+.tray[data-empty="false"] { grid-column: span 2; }
+.box { grid-row: 1; position: relative; display: grid; align-items: end; justify-items: center; min-height: clamp(11rem, 8rem + 7vw, 15rem); padding: 1rem 1rem 3rem; border-radius: 12px 16px 8px 11px; }
+/* An empty tray is still a paper box, only drawn in pencil: opaque, so the table doesn't show through. */
+.tray[data-empty="true"] .box { border: 3px dashed var(--brown); background: linear-gradient(color-mix(in srgb, var(--paper) 70%, transparent) 0 0), url("/art/grain.webp"), var(--paper); }
+.tray[data-empty="false"] .box { background: linear-gradient(color-mix(in srgb, var(--sage) 60%, transparent) 0 0), url("/art/grain.webp"), var(--sage); box-shadow: 0 2px 4px rgb(63 44 33 / .2), 0 12px 22px rgb(63 44 33 / .22); }
+.pencil { width: auto; height: 12.5rem; }
+/* Tall enough that the poppy's head shows above the cover, narrow enough to stay clear of the words. */
+.plant { position: absolute; left: .8rem; bottom: .8rem; width: auto; height: 18rem; }
+
+/* What's in a tray: the cover leans on the shelf's flower; the name links on to the pack. */
+.product { position: relative; z-index: 1; justify-self: stretch; display: grid; grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr); gap: 1.1rem; align-items: end; }
+.cover { border-radius: 8px 12px 7px 14px; rotate: -4deg; box-shadow: 0 2px 4px rgb(63 44 33 / .25), 0 14px 24px rgb(63 44 33 / .28); transition: translate .5s cubic-bezier(.16, 1, .3, 1), rotate .5s cubic-bezier(.16, 1, .3, 1), box-shadow .5s cubic-bezier(.16, 1, .3, 1); }
+.product:hover .cover, .product:focus-within .cover { translate: 0 -.6rem; rotate: -7deg; box-shadow: 0 4px 8px rgb(63 44 33 / .22), 0 24px 34px rgb(63 44 33 / .26); }
+.facts { display: grid; gap: .45rem; justify-items: start; align-content: start; align-self: start; }
+.facts h3 a { color: var(--moss-deep); text-decoration: none; }
+.facts h3 a::after { content: ""; position: absolute; inset: 0; }
+.facts h3 a:hover { text-decoration: underline; }
+.facts p { font-size: 1rem; line-height: 1.4; }
+/* Sage is a sheet, not a text ground (DESIGN Reading Rule): the price is ink, the pencil tab gets a paper fill like the empty trays. */
+.facts .price { font-family: var(--font-display), Georgia, serif; font-size: 2rem; line-height: 1; color: var(--ink); }
+.facts .note { color: var(--ink); }
+.facts :global(.tab-pencil) { background: var(--paper); min-height: 2.75rem; padding: .35rem .9rem .45rem; white-space: nowrap; }
+
+/* Folded name cards stand on the table in front of each tray's foot, set down by hand. Empty shelves get a pencil card. */
+.card { grid-row: 2; align-self: stretch; position: relative; z-index: 2; display: grid; gap: .4rem; align-content: start; justify-items: start; margin: -2.2rem .7rem 0; padding: .9rem 1.1rem 1.05rem; border-radius: 7px 11px 8px 13px; background: var(--paper); box-shadow: 0 2px 4px rgb(63 44 33 / .18), 0 10px 16px rgb(63 44 33 / .16); rotate: -.7deg; }
+.tray:nth-child(odd) .card { rotate: .6deg; }
+/* The pack's card is as narrow as the others and stands in front of the left half of its wide tray. */
+.tray[data-empty="false"] .card { margin-right: calc(50% + .2rem); }
+/* The back half of the fold, seen just above the front. */
+.card::before { content: ""; position: absolute; z-index: -1; left: .6rem; right: .6rem; bottom: 100%; height: .7rem; border-radius: 7px 11px 0 0; background: linear-gradient(rgb(107 75 55 / .14) 0 0), url("/art/grain.webp"), var(--tan-pale); }
+.tray[data-empty="true"] .card { border: 2px dashed var(--brown); background: linear-gradient(color-mix(in srgb, var(--paper) 70%, transparent) 0 0), url("/art/grain.webp"), var(--paper); box-shadow: none; }
+.tray[data-empty="true"] .card::before { border: 2px dashed var(--brown); border-bottom: 0; background: var(--paper); }
+.card h2 { font-size: clamp(1.3rem, 1.15rem + .6vw, 1.6rem); line-height: 1.15; color: var(--moss-deep); }
+.card p { font-size: 1rem; line-height: 1.45; }
+.empty { font-size: 1rem; font-weight: 700; color: var(--brown); }
+
+/* A search clears the table to the matching trays, and those lift, turn and settle. */
+.table[data-search] .tray { animation: settle .8s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(var(--i) * 90ms); }
+@keyframes settle { from { translate: 0 -1.4rem; rotate: -2.5deg; } }
+
+.ground { --band: var(--sage); --pad: 3rem; padding-block: var(--pad) 2.4rem; }
+.ground a { color: var(--ink); font-weight: 700; }
+/* Same width as the table, so the legs land under it; they reach up to its edge and end in ferns in the grass. */
+.feet { position: relative; width: min(100% - 5rem, 82rem); height: 0; margin-inline: auto; }
+.feet::before, .feet::after { content: ""; position: absolute; top: calc(-1 * var(--pad) - var(--legs)); width: 6rem; height: calc(var(--legs) + 1rem); background: url("/art/fern.webp") 0 100% / auto 3.4rem no-repeat, url("/art/fern.webp") 100% 100% / auto 2.7rem no-repeat, linear-gradient(var(--brown) 0 0) 50% 0 / 1.8rem calc(100% - .9rem) no-repeat; }
+.feet::before { left: -.1rem; }
+.feet::after { right: -.1rem; }
+
+@media (max-width: 899px) {
+  .head { grid-template-columns: minmax(0, 1fr); }
+  .glass { justify-self: start; margin-right: 0; }
+}
+/* Below this the wide tray is too narrow for its words, so the table turns into two columns. */
+@media (max-width: 1199px) {
+  .table { grid-template: none / repeat(2, minmax(0, 1fr)); gap: 1.6rem 1rem; width: min(100% - 4rem, 44rem); }
+  .feet { width: min(100% - 4rem, 44rem); }
+  /* The bottom inset matches the wide table's so the legs, measured from it, still meet the edge. */
+  .top { grid-area: auto; inset: -1.4rem -1.4rem -1.6rem; }
+  .tray { grid-row: auto; display: flex; flex-direction: column; }
+  .box { order: -1; min-height: 9rem; padding-bottom: 2.4rem; }
+  .card, .tray[data-empty="false"] .card { flex: 1; margin: -1.6rem .5rem 0; }
+  .pencil { height: 7.5rem; }
+  .plant { height: 15rem; left: .6rem; }
+  .product { grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); }
+}
+/* On a phone each empty shelf is one row: its pencil tray at the left, its card standing in front of it. */
+@media (max-width: 480px) {
+  .head { padding-block: 5.75rem 1.75rem; }
+  .glass { width: calc(100% - 2.2rem); }
+  .product { grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr); }
+  .lens { justify-items: center; padding: 1.9rem 2.2rem 2.1rem; border-radius: 40% 44% 42% 46% / 46% 42% 48% 44%; text-align: center; }
+  .line { justify-content: center; }
+  .table { grid-template-columns: minmax(0, 1fr); row-gap: 1.4rem; }
+  .tray[data-empty] { grid-column: 1 / -1; }
+  .tray[data-empty="true"] { flex-direction: row; align-items: stretch; }
+  .tray[data-empty="true"] .box { flex: 0 0 6.5rem; min-height: 8.5rem; padding: .5rem; }
+  .tray[data-empty="true"] .pencil { height: 6.5rem; }
+  .tray[data-empty="true"] .card { margin: 1.1rem 0 .4rem -1.4rem; }
+}

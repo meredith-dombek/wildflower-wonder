@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-25T00:00:00Z",
+  "generatedAt": "2026-12-07T00:00:00Z",
   "title": "Design System: Wildflower & Wonder",
   "extensions": {
     "colorMeta": {
@@ -240,6 +240,21 @@
         "name": "sheet",
         "value": "0 2px 4px rgb(63 44 33 / .25), 0 18px 34px rgb(63 44 33 / .28)",
         "purpose": "A product cover."
+      },
+      {
+        "name": "tray",
+        "value": "0 2px 4px rgb(63 44 33 / .2), 0 12px 22px rgb(63 44 33 / .22)",
+        "purpose": "A painted tray on the table."
+      },
+      {
+        "name": "name-card",
+        "value": "0 2px 4px rgb(63 44 33 / .18), 0 10px 16px rgb(63 44 33 / .16)",
+        "purpose": "A folded card standing on the table."
+      },
+      {
+        "name": "magnifier",
+        "value": "0 4px 8px rgb(63 44 33 / .25), 0 18px 32px rgb(63 44 33 / .22)",
+        "purpose": "The magnifying-glass search."
       }
     ],
     "motion": [
@@ -252,6 +267,11 @@
         "name": "glue",
         "value": "820ms cubic-bezier(.22, 1, .36, 1)",
         "purpose": "A found piece flying to its outline."
+      },
+      {
+        "name": "search settle",
+        "value": "800ms cubic-bezier(.16, 1, .3, 1), 90ms apart",
+        "purpose": "Trays set back down on the table after a search."
       }
     ],
     "breakpoints": [
@@ -266,6 +286,14 @@
       {
         "name": "perched butterfly",
         "value": "1200px to 1640px"
+      },
+      {
+        "name": "shop table two columns",
+        "value": "1199px"
+      },
+      {
+        "name": "shop table one column, empty shelves as rows",
+        "value": "480px"
       }
     ]
   },
@@ -282,7 +310,7 @@
       "name": "Pencil tab",
       "kind": "chip",
       "refersTo": "tab-pencil",
-      "description": "Status for what can't be bought yet. Not a button.",
+      "description": "Status for what can't be bought yet. Not a button. On a sage piece it gets a paper fill.",
       "html": "<span class=\"ds-pencil\">Coming soon</span>",
       "css": ".ds-pencil{display:inline-flex;align-items:center;min-height:3.2rem;padding:.6rem 1.5rem .7rem;border:2px dashed #6b4b37;border-radius:17px 22px 15px 24px;color:#6b4b37;font:700 1.125rem Andika,sans-serif}"
     },
@@ -290,9 +318,9 @@
       "name": "Menu link",
       "kind": "nav",
       "refersTo": "nav",
-      "description": "Header link.",
-      "html": "<a class=\"ds-nav\" href=\"#\">Shop shelves</a>",
-      "css": ".ds-nav{display:inline-flex;align-items:center;min-height:44px;padding:.3rem 1rem;border-radius:13px 17px 12px 18px;color:#3b2a1f;font:400 1.125rem Andika,sans-serif;text-decoration:none}.ds-nav:hover{background:#ecd9b6;transform:rotate(-1.2deg)}.ds-nav:focus-visible{outline:3px solid #94504f;outline-offset:4px}"
+      "description": "Header link. The current page is marked.",
+      "html": "<a class=\"ds-nav\" href=\"#\">Shop</a> <a class=\"ds-nav\" href=\"#\" aria-current=\"page\">Shop</a>",
+      "css": ".ds-nav{display:inline-flex;align-items:center;min-height:44px;padding:.3rem 1rem;border-radius:13px 17px 12px 18px;color:#3b2a1f;font:400 1.125rem Andika,sans-serif;text-decoration:none}.ds-nav:hover{background:#ecd9b6;transform:rotate(-1.2deg)}.ds-nav:focus-visible{outline:3px solid #94504f;outline-offset:4px}.ds-nav[aria-current=\"page\"]{background:#ecd9b6;font-weight:700}"
     },
     {
       "name": "Scrap",
@@ -301,6 +329,38 @@
       "description": "An uneven round of paper holding one piece.",
       "html": "<span class=\"ds-scrap\">1</span>",
       "css": ".ds-scrap{display:inline-grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:46% 54% 50% 50% / 52% 48% 54% 46%;background:#fffbf1;color:#3f573b;font:700 1.1rem Andika,sans-serif;box-shadow:0 3px 8px rgb(63 44 33 / .36)}"
+    },
+    {
+      "name": "Tray",
+      "kind": "card",
+      "refersTo": "tray",
+      "description": "A shelf with something in it, painted sage on the nature table.",
+      "html": "<div class=\"ds-tray\"><strong>My Little Nature Explorer Pack</strong><span class=\"ds-tray-price\">$6.99</span><span class=\"ds-tray-soon\">Coming soon</span></div>",
+      "css": ".ds-tray{display:grid;gap:.45rem;justify-items:start;width:16rem;padding:1rem 1rem 3rem;border-radius:12px 16px 8px 11px;background:#a2b38c;color:#3b2a1f;font:400 1rem/1.4 Andika,sans-serif;box-shadow:0 2px 4px rgb(63 44 33 / .2),0 12px 22px rgb(63 44 33 / .22)}.ds-tray strong{color:#2f4530;font:400 1.3rem/1.15 Caprasimo,Georgia,serif}.ds-tray-price{font:400 2rem/1 Caprasimo,Georgia,serif}.ds-tray-soon{display:inline-flex;align-items:center;min-height:2.75rem;padding:.35rem .9rem .45rem;border:2px dashed #6b4b37;border-radius:17px 22px 15px 24px;background:#fffbf1;color:#6b4b37;font-weight:700}"
+    },
+    {
+      "name": "Pencil tray",
+      "kind": "card",
+      "refersTo": "tray-pencil",
+      "description": "An empty shelf: a dashed pencil tray on paper.",
+      "html": "<div class=\"ds-tray-pencil\" aria-hidden=\"true\"></div>",
+      "css": ".ds-tray-pencil{width:9rem;height:11rem;border:3px dashed #6b4b37;border-radius:12px 16px 8px 11px;background:#fffbf1}"
+    },
+    {
+      "name": "Name card",
+      "kind": "card",
+      "refersTo": "name-card",
+      "description": "The folded card in front of each tray. The pencil one marks an empty shelf.",
+      "html": "<div class=\"ds-card\"><strong>Digital Downloads</strong><span>Scavenger hunts, coloring pages, nature journals and worksheets to print.</span></div> <div class=\"ds-card ds-card-pencil\"><strong>Physical Craft Kits</strong><span>Hands-on kits and boxes that arrive by mail.</span><b>Nothing here yet</b></div>",
+      "css": ".ds-card{position:relative;display:inline-grid;gap:.4rem;justify-items:start;width:14rem;margin:1rem .6rem 0;padding:.9rem 1.1rem 1.05rem;border-radius:7px 11px 8px 13px;background:#fffbf1;color:#3b2a1f;font:400 1rem/1.45 Andika,sans-serif;box-shadow:0 2px 4px rgb(63 44 33 / .18),0 10px 16px rgb(63 44 33 / .16);rotate:-.7deg;vertical-align:top}.ds-card::before{content:\"\";position:absolute;z-index:-1;left:.6rem;right:.6rem;bottom:100%;height:.7rem;border-radius:7px 11px 0 0;background:#ecd9b6}.ds-card strong{color:#2f4530;font:400 1.3rem/1.15 Caprasimo,Georgia,serif}.ds-card-pencil{border:2px dashed #6b4b37;box-shadow:none;rotate:.6deg}.ds-card-pencil::before{border:2px dashed #6b4b37;border-bottom:0;background:#fffbf1}.ds-card-pencil b{color:#6b4b37}"
+    },
+    {
+      "name": "Magnifier search",
+      "kind": "input",
+      "refersTo": "search-lens",
+      "description": "The Shop's search: a paper lens in a brown ring, with a pencil writing line.",
+      "html": "<form class=\"ds-glass\" role=\"search\" onsubmit=\"return false\"><div class=\"ds-lens\"><label for=\"ds-q\">What are you looking for?</label><div class=\"ds-line\"><input id=\"ds-q\" type=\"search\" placeholder=\"hunt, coloring, kits…\"><button type=\"submit\">Look</button></div></div></form>",
+      "css": ".ds-glass{position:relative;width:24rem;padding:.85rem;border-radius:50%;background:#6b4b37;box-shadow:0 4px 8px rgb(63 44 33 / .25),0 18px 32px rgb(63 44 33 / .22);rotate:-1.5deg}.ds-glass::after{content:\"\";position:absolute;z-index:-1;right:-2.9rem;bottom:1.2rem;width:7rem;height:1.7rem;border-radius:12px 16px 14px 11px;background:#6b4b37;rotate:34deg}.ds-lens{display:grid;gap:.6rem;padding:2.3rem 2.8rem 2.6rem;border-radius:50%;background:#fffbf1}.ds-lens label{color:#94504f;font:400 1.5rem/1.2 Caprasimo,Georgia,serif;text-wrap:balance}.ds-line{display:flex;flex-wrap:wrap;align-items:end;gap:.8rem 1rem}.ds-line input{flex:1 1 8rem;min-width:0;min-height:3rem;padding:.3rem .2rem;border:0;border-bottom:3px solid #6b4b37;border-radius:0;background:transparent;color:#3b2a1f;font:400 1.125rem Andika,sans-serif}.ds-line input::placeholder{color:#6b4b37}.ds-line input:focus-visible{outline:3px solid #94504f;outline-offset:4px}.ds-line button{min-height:3.4rem;padding:.7rem 1.7rem .8rem;border:0;border-radius:17px 22px 15px 24px;background:#94504f;color:#fffbf1;font:700 1.16rem/1.2 Andika,sans-serif;cursor:pointer;box-shadow:0 3px 7px rgb(63 44 33 / .3);transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-line button:hover{transform:translateY(-3px) rotate(-1.2deg)}.ds-line button:focus-visible{outline:3px solid #94504f;outline-offset:4px}"
     }
   ],
   "narrative": {
@@ -320,7 +380,7 @@
       },
       {
         "name": "The Reading Rule",
-        "body": "Text is ink, moss, brown or rose-deep on light sheets and cream on moss or soil. Sage, rose and tan are sheets, never text.",
+        "body": "Text is ink, moss, brown or rose-deep on light sheets and cream on moss or soil. Sage, rose and tan are sheets, never text. Sage is not light enough for brown or rose-deep: text on a sage piece is ink or moss-deep.",
         "section": "colors"
       }
     ],

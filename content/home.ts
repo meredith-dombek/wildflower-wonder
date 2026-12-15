@@ -19,6 +19,7 @@ export const home = {
     soon: "Coming soon",
     soonNote: "This pack is still being made. You’ll be able to buy and download it here once it’s finished.",
     mockupNote: "Cover mockup. The finished pack may look a little different.",
+    seeInside: "See inside the pack", // goes to the pack's own page
   },
 
   shelves: {

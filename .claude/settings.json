@@ -12,11 +12,25 @@
         "source": "github",
         "repo": "pbakaus/impeccable"
       }
+    },
+    "pstack-claude": {
+      "source": {
+        "source": "github",
+        "repo": "michael-denyer/pstack-claude"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
     }
   },
   "enabledPlugins": {
     "agent-kit@derekadombek": true,
-    "impeccable@impeccable": true
+    "impeccable@impeccable": true,
+    "pstack@pstack-claude": true,
+    "ponytail@ponytail": true
   },
   "permissions": {
     "allow": [

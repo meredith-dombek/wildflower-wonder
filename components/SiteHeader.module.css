@@ -4,10 +4,12 @@
 .mark img { transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
 .mark:hover img { transform: rotate(32deg); }
 .nav ul { display: flex; gap: .35rem; }
-.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: .3rem 1rem; border-radius: 13px 17px 12px 18px; color: var(--ink); text-decoration: none; transition: background-color .25s, transform .35s cubic-bezier(.16, 1, .3, 1); }
+.nav a { white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; padding: .3rem 1rem; border-radius: 13px 17px 12px 18px; color: var(--ink); text-decoration: none; transition: background-color .25s, transform .35s cubic-bezier(.16, 1, .3, 1); }
 .nav a:hover { background: var(--tan-pale); transform: rotate(-1.2deg); }
+.nav a[aria-current="page"] { background: var(--tan-pale); font-weight: 700; }
 .toggle { display: none; min-height: 44px; padding: .3rem 1.1rem; border: 0; border-radius: 13px 17px 12px 18px; background: var(--moss); color: var(--paper); font: 700 1.05rem var(--font-body), sans-serif; cursor: pointer; }
-@media (max-width: 759px) {
+/* Five menu links need about 870px; below that the menu folds behind a button. */
+@media (max-width: 959px) {
   .toggle { display: block; }
   .mark { font-size: 1.15rem; }
   .nav { display: none; position: absolute; top: 100%; inset-inline: 1.25rem; padding: .6rem; border-radius: 20px 26px 18px 28px; background: var(--paper); box-shadow: 0 12px 30px rgb(63 44 33 / .26); }

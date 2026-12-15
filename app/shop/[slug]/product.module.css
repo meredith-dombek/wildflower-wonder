@@ -1,0 +1,128 @@
+/* A product's page is a child's nature journal laid on the meadow: the pack at the top, its pages taped in below. */
+
+.field { --band: var(--sage-pale); display: grid; grid-template-columns: minmax(1.25rem, 1fr) minmax(0, 62rem) minmax(8rem, 1fr); align-items: start; margin-top: clamp(5.25rem, 4.5rem + 2vw, 6.5rem); padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) clamp(4rem, 3rem + 4vw, 6.5rem); }
+
+/* Ruled paper with a rose margin line; the spiral's wire comes round the left edge through punched holes.
+   --rule is the body text's line height (1.125rem × 1.6), so every line of writing sits on a ruled line:
+   each block below is a whole number of rules tall, and the line is drawn where the letters' baseline falls. */
+.journal { --rule: 1.8rem; --margin: 5.2rem; grid-area: 1 / 2; position: relative; padding: calc(var(--rule) * 2) clamp(1.5rem, 1rem + 2.5vw, 4rem) clamp(2.5rem, 2rem + 2vw, 3.5rem) calc(var(--margin) + 1.8rem); border-radius: 11px 16px 12px 14px; background: linear-gradient(90deg, transparent var(--margin), var(--rose) var(--margin) calc(var(--margin) + .12rem), transparent 0), repeating-linear-gradient(transparent 0 calc(var(--rule) * .8), rgb(162 179 140 / .38) calc(var(--rule) * .8) calc(var(--rule) * .8 + 1px), transparent 0 var(--rule)), linear-gradient(rgb(255 251 241 / .86) 0 0), url("/art/grain.webp"), var(--paper); box-shadow: 0 2px 4px rgb(63 44 33 / .18), 0 22px 40px rgb(63 44 33 / .22); }
+.journal::before { content: ""; position: absolute; left: -.7rem; top: 1.6rem; bottom: 1.6rem; width: 3.1rem; pointer-events: none; background: radial-gradient(circle at 2.3rem 1.2rem, var(--sage-pale) 0 .4rem, var(--brown) .45rem .62rem, transparent .66rem) 0 0 / 3.1rem 3rem repeat-y, linear-gradient(transparent 1.08rem, var(--brown) 1.08rem 1.32rem, transparent 1.32rem) 0 0 / 2.3rem 3rem repeat-y; }
+
+.back, .look { font-weight: 700; }
+
+.top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: calc(var(--rule) * 2) clamp(2rem, 4vw, 3.5rem); align-items: start; margin-top: var(--rule); }
+.words { display: grid; gap: var(--rule); justify-items: start; }
+.words h1 { font-size: clamp(2rem, 1.35rem + 2.9vw, 3.2rem); line-height: calc(var(--rule) * 2); color: var(--moss-deep); }
+.facts { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.4rem; font-weight: 700; }
+.price { font-family: var(--font-display), Georgia, serif; font-weight: 400; font-size: 2rem; line-height: var(--rule); color: var(--ink); }
+.getIt { font-weight: 700; color: var(--moss-deep); }
+/* A fact the owner hasn't decided is written in pencil, like everything else that isn't ready.
+   The dashes are an outline drawn inside the box, so the note stays exactly one rule per line. */
+.unknown, .state :global(.tab-pencil) { min-height: 0; padding: 0 .9rem; border: 0; outline: 2px dashed var(--brown); outline-offset: -2px; border-radius: 13px 17px 12px 18px; background: var(--paper); color: var(--brown); font-size: 1rem; font-weight: 700; line-height: var(--rule); }
+.state { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 1.2rem; }
+.state :global(.tab-pencil) { white-space: nowrap; }
+.state p { flex: 1 1 16rem; font-size: 1rem; line-height: var(--rule); }
+
+/* Taped in: a strip of tan washi tape across the top of the cover and of every page, each torn and stuck on by hand. */
+.cover, .page, .big { position: relative; }
+.cover::before, .page::before, .big::before { content: ""; position: absolute; z-index: 1; top: var(--ty, -.85rem); left: var(--tx, 50%); width: var(--tw, 6.5rem); height: 1.7rem; translate: -50% 0; rotate: var(--tr, -4deg); background: linear-gradient(rgb(236 217 182 / .78) 0 0), url("/art/grain.webp"); box-shadow: 0 1px 2px rgb(63 44 33 / .16); }
+.cover { --tx: 56%; --tw: 7.4rem; --tr: 5deg; rotate: 3deg; }
+.cover img { width: auto; height: calc(var(--rule) * 11); border-radius: 8px 12px 7px 14px; box-shadow: 0 2px 4px rgb(63 44 33 / .25), 0 18px 34px rgb(63 44 33 / .28); }
+.cover figcaption { max-width: 15rem; margin-top: var(--rule); font-size: 1rem; line-height: var(--rule); color: var(--brown); }
+
+.insideHead { display: grid; margin-top: calc(var(--rule) * 3); }
+.insideHead h2 { font-size: clamp(2rem, 1.35rem + 2.9vw, 3.2rem); line-height: calc(var(--rule) * 2); color: var(--moss-deep); }
+.insideHead p { font-size: 1rem; font-weight: 700; line-height: var(--rule); color: var(--brown); }
+
+/* One entry per page: the page taped on one side, its number, name and what to do on the other, sides taking turns.
+   A page is twelve rules tall, so the entry after it starts on a line too. */
+.entries { display: grid; gap: calc(var(--rule) * 3); margin-top: calc(var(--rule) * 2); }
+.entry { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--rule) clamp(2rem, 4vw, 3.5rem); align-items: start; scroll-margin-top: 2rem; }
+.entry:nth-child(even) { grid-template-columns: minmax(0, 1fr) auto; }
+.entry:nth-child(even) .page { order: 2; rotate: 1.8deg; }
+/* A kit item with no picture is words only, across the whole page. */
+.entry:not(:has(.page)), .entry:nth-child(even):not(:has(.page)) { grid-template-columns: minmax(0, 1fr); }
+.page { rotate: -2deg; transition: translate .5s cubic-bezier(.16, 1, .3, 1), rotate .5s cubic-bezier(.16, 1, .3, 1); }
+.entry:nth-child(3n + 1) .page { --tx: 44%; --tw: 6.2rem; --tr: -6deg; }
+.entry:nth-child(3n + 2) .page { --tx: 60%; --tw: 7.6rem; --tr: 3deg; }
+.entry:nth-child(3n) .page { --tx: 38%; --tw: 5.2rem; --tr: -1.5deg; }
+.entry:nth-child(4n) .page { --ty: -.6rem; }
+.page img { width: auto; height: calc(var(--rule) * 12); border-radius: 7px 11px 8px 12px; box-shadow: 0 2px 4px rgb(63 44 33 / .22), 0 12px 22px rgb(63 44 33 / .2); transition: box-shadow .5s cubic-bezier(.16, 1, .3, 1); }
+.entry:hover .page, .entry:has(.open:focus-visible) .page { translate: 0 -.6rem; rotate: -4deg; }
+.entry:hover .page img, .entry:has(.open:focus-visible) .page img { box-shadow: 0 4px 8px rgb(63 44 33 / .2), 0 24px 34px rgb(63 44 33 / .24); }
+.note { display: grid; justify-items: start; padding-top: calc(var(--rule) * 2); }
+.entry:not(:has(.page)) .note { padding-top: 0; }
+.no { font-family: var(--font-display), Georgia, serif; font-size: clamp(2.1rem, 1.4rem + 3vw, 3.4rem); line-height: calc(var(--rule) * 2); color: var(--rose-deep); }
+.note h3 { line-height: var(--rule); color: var(--moss-deep); }
+.note p { max-width: 40ch; }
+.open { font-weight: 700; }
+/* The whole entry, page included, opens the viewer. */
+.open::after { content: ""; position: absolute; inset: -1rem; }
+
+.end { display: grid; gap: var(--rule); justify-items: start; margin-top: calc(var(--rule) * 3); }
+
+/* The page list beside the journal: a pencil circle per page that colors itself in once the reader reaches that page. */
+.list { grid-column: 3; position: sticky; top: 2rem; margin: 2rem 0 0 clamp(1rem, 2vw, 2rem); }
+.list ol { display: grid; gap: .55rem; }
+.list a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 2px dashed var(--brown); border-radius: 46% 54% 50% 50% / 52% 48% 54% 46%; background: var(--paper); color: var(--brown); font-weight: 700; text-decoration: none; transition: translate .35s cubic-bezier(.16, 1, .3, 1), rotate .35s cubic-bezier(.16, 1, .3, 1); }
+.list a:hover { translate: 0 -3px; rotate: -6deg; }
+/* On a phone there is no room beside the journal, so the same circles ride along the bottom of the screen, small and just for looking. */
+.dots { display: none; }
+@supports (animation-timeline: view()) {
+  .field { timeline-scope: var(--scope); }
+  .entry { view-timeline-name: var(--t); }
+  .entries { view-timeline-name: --inside; }
+  .list a, .dots span { animation: color-in linear both; animation-timeline: var(--t); animation-range: entry 60% cover 50%; }
+  @media (max-width: 899px) {
+    .dots { grid-area: 1 / 2; align-self: end; justify-self: center; position: sticky; bottom: .75rem; z-index: 2; display: flex; gap: .4rem; margin-bottom: .75rem; padding: .5rem .75rem; border-radius: 15px 19px 14px 20px; background: var(--paper); box-shadow: 0 3px 8px rgb(63 44 33 / .3); pointer-events: none; animation: arrive linear both; animation-timeline: --inside; animation-range: entry 0% entry 25%; }
+    .dots span { width: 1rem; height: 1rem; border: 1.5px dashed var(--brown); border-radius: 46% 54% 50% 50% / 52% 48% 54% 46%; }
+    /* A link reached by keyboard stops above the dots, not underneath them. */
+    :global(html):has(.dots) { scroll-padding-bottom: 4.5rem; }
+  }
+}
+@keyframes color-in { to { border-style: solid; border-color: var(--rose-deep); background: var(--rose-deep); color: var(--paper); } }
+@keyframes arrive { from { opacity: 0; translate: 0 1rem; } }
+
+/* The viewer: the page lifted off the journal, over the meadow dimmed to moss. */
+:global(html):has(.viewer[open]) { overflow: hidden; }
+.viewer { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: clamp(3.75rem, 3rem + 2vw, 4.5rem) clamp(.75rem, 2vw, 2rem) clamp(.75rem, 2vw, 1.5rem); border: 0; background: transparent; overflow: auto; }
+.viewer[open] { display: grid; place-items: center; }
+.viewer::backdrop { background: rgb(47 69 48 / .94); animation: dim .4s ease-out; }
+.viewer :focus-visible { outline-color: var(--paper); }
+/* As wide as the page can be while it still fits the screen's height (pages are 1020 × 1320), so the controls line up with its edges. */
+.sheet { display: grid; gap: 1.1rem; width: min(100%, 44rem, calc((100dvh - 10rem) * 1020 / 1320)); }
+.big { --tw: 8rem; --tr: -3deg; animation: lift .6s cubic-bezier(.16, 1, .3, 1); }
+.big img { width: 100%; height: auto; border-radius: 7px 11px 8px 12px; box-shadow: 0 4px 8px rgb(63 44 33 / .3), 0 30px 60px rgb(63 44 33 / .45); }
+.controls { display: flex; align-items: center; gap: 1rem; }
+.controls p { flex: 1; text-align: center; font-weight: 700; color: var(--cream); }
+.controls b { margin-right: .4rem; font-family: var(--font-display), Georgia, serif; font-weight: 400; }
+.viewer button { min-width: 2.75rem; min-height: 2.75rem; padding: .45rem 1.2rem .55rem; border: 0; border-radius: 13px 17px 12px 18px; background: var(--paper); color: var(--moss-deep); font: 700 1.05rem var(--font-body), sans-serif; cursor: pointer; box-shadow: 0 3px 7px rgb(63 44 33 / .4); transition: translate .35s cubic-bezier(.16, 1, .3, 1), rotate .35s cubic-bezier(.16, 1, .3, 1); }
+.viewer button:hover { translate: 0 -3px; rotate: -1.2deg; }
+.close { position: fixed; top: clamp(.75rem, 2vw, 1.25rem); right: clamp(.75rem, 2vw, 1.25rem); }
+@keyframes lift { from { translate: 0 2rem; rotate: -5deg; scale: .94; } }
+@keyframes dim { from { opacity: 0; } }
+
+@media (max-width: 899px) {
+  .field { grid-template-columns: minmax(.75rem, 1fr) minmax(0, 42rem) minmax(.75rem, 1fr); }
+  .list { display: none; }
+  .journal { --margin: 2.7rem; padding-right: clamp(1.1rem, .5rem + 2.5vw, 2rem); padding-left: calc(var(--margin) + 1.1rem); }
+  .journal::before { left: -.55rem; width: 2.3rem; background: radial-gradient(circle at 1.6rem 1.2rem, var(--sage-pale) 0 .34rem, var(--brown) .39rem .54rem, transparent .58rem) 0 0 / 2.3rem 2.6rem repeat-y, linear-gradient(transparent 1.1rem, var(--brown) 1.1rem 1.3rem, transparent 1.3rem) 0 0 / 1.6rem 2.6rem repeat-y; }
+  .top { grid-template-columns: minmax(0, 1fr); }
+  .cover { justify-self: center; }
+  .cover img { height: calc(var(--rule) * 9); }
+  .entries { gap: calc(var(--rule) * 2); }
+  .entry, .entry:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
+  .entry:nth-child(even) .page { order: 0; }
+  .page { justify-self: center; }
+  .page img { height: calc(var(--rule) * 10); }
+  .note { padding-top: 0; }
+}
+@media (max-width: 374px) {
+  .cover img { height: calc(var(--rule) * 8); }
+  .page img { height: calc(var(--rule) * 9); }
+}
+/* On a narrow screen the page's number and name go above Previous and Next, so the title isn't squeezed between them. */
+@media (max-width: 599px) {
+  .controls { flex-wrap: wrap; justify-content: space-between; row-gap: .6rem; }
+  .controls p { order: -1; flex-basis: 100%; }
+}

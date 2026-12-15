@@ -18,8 +18,16 @@ export const site = {
 
   // The links in the top menu and footer. Only list pages that exist.
   menu: [
-    { label: "The first pack", href: "/#explorer-pack" },
-    { label: "Shop shelves", href: "/#shop" },
+    { label: "The first pack", href: "/shop/my-little-nature-explorer-pack" },
+    { label: "Shop", href: "/shop" },
     { label: "Why families", href: "/#why" },
+    { label: "Free activities", href: "/free" },
+    { label: "About", href: "/about" },
+  ],
+
+  // Extra links shown only in the footer, after the menu above.
+  footerOnly: [
+    { label: "FAQ", href: "/faq" },
+    { label: "Contact", href: "/contact" },
   ],
 };

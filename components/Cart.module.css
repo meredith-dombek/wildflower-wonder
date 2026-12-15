@@ -1,0 +1,24 @@
+/* The cart: a list written on the back of a wide seed packet, and the "Add to cart" tab on a product's page. */
+
+.lines { display: grid; }
+.line { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: .4rem 1.2rem; padding-block: .7rem; border-bottom: 2px dashed color-mix(in srgb, var(--brown) 40%, transparent); }
+.name { color: var(--moss-deep); font-weight: 700; text-decoration: none; }
+.name:hover { text-decoration: underline; }
+.qty { display: inline-flex; align-items: center; gap: .5rem; grid-column: 1; grid-row: 2; font-size: 1rem; color: var(--brown); }
+.qty select { min-height: 44px; padding: .2rem .6rem; border: 2px solid color-mix(in srgb, var(--brown) 55%, transparent); border-radius: 10px 13px 9px 12px; background: var(--paper); color: var(--ink); font: 700 1rem var(--font-body), sans-serif; }
+.price { font-variant-numeric: tabular-nums; font-weight: 700; }
+.remove { min-height: 44px; padding: .2rem .4rem; border: 0; background: none; color: var(--rose-deep); font: 700 1rem var(--font-body), sans-serif; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.remove:hover { color: var(--moss-deep); }
+.total { display: flex; justify-content: space-between; padding-top: .4rem; font-family: var(--font-display), Georgia, serif; font-size: clamp(1.2rem, 1.1rem + .4vw, 1.4rem); color: var(--moss-deep); }
+.total span { font-variant-numeric: tabular-nums; }
+
+.add { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
+.add p { font-weight: 700; color: var(--moss-deep); }
+.add p:empty { display: none; }
+.add a:not(:global(.tab)) { color: var(--rose-deep); }
+.add :global(.tab):disabled { opacity: .6; cursor: default; transform: none; }
+
+@media (max-width: 599px) {
+  .line { grid-template-columns: minmax(0, 1fr) auto; }
+  .remove { grid-column: 2; justify-self: end; }
+}

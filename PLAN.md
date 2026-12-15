@@ -29,10 +29,13 @@ Built one step at a time so each can be seen and approved. The whole brief is in
 - [x] About (no invented biography), FAQ (marked policy placeholders), Free activities, Contact: seed packets (2026-12-09)
 - [x] Owner: look at About, FAQ, Free activities and Contact and say what to change: owner story on About (2026-12-11)
 - [x] 404 page: seed packets back to Home, Shop and Free activities (2026-12-11)
+- [x] Free lesson plan page: a week of nature scavenger walks, for parents and teachers, linked from Free activities (2026-12-14)
+- [x] A week-long lesson plan for each free activity: colors, leaves, listening (2026-12-14)
+- [ ] Lesson plans for the nine Explorer Pack pages, written alongside the finished pack
 - [x] Owner: classroom use and refunds policies, business email on Contact; kit shipping stays undecided until kits exist (2026-12-14)
 
 ### Step 4: Cart
-- [ ] Cart saved on the visitor's device; can't hold anything that isn't for sale
+- [x] Cart saved on the visitor's device; can't hold anything that isn't for sale. Hidden until Step 5 connects checkout (2026-12-14)
 
 ### Step 5: Checkout and delivery (needs accounts)
 - [ ] Recommended: Stripe Checkout for payment, private server-checked downloads, Resend for order email

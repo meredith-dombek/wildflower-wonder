@@ -26,7 +26,9 @@ terminal and press **Control + C**. Only you can see this preview.
 | About page | `content/about.ts` |
 | FAQ questions and answers | `content/faq.ts` |
 | Free activities | `content/free.ts` |
+| Free lesson plans (scavenger walks, colors, leaves, listening): each is one `{ slug: ... }` block. Copy a block to add one; `activity:` must match a free activity's name exactly, or its link won't show (`npm test` warns you) | `content/lessons.ts` |
 | Contact page | `content/contact.ts` |
+| Cart words ("Add to cart", "Your cart", the empty-cart note). The cart only appears once something can really be bought | `content/cart.ts` |
 | "Page not found" page (shown for a wrong or mistyped address) | `content/notfound.ts` |
 
 Change only what is between the quote marks, then save. Keep the quote marks and the comma at the end of the line.

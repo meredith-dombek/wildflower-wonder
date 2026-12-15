@@ -31,7 +31,7 @@
 
 .front { display: grid; gap: .7rem; justify-items: start; }
 .art { width: 100%; height: 8.5rem; object-fit: contain; object-position: left bottom; }
-.packet h2 { font-size: clamp(1.3rem, 1.15rem + .6vw, 1.6rem); line-height: 1.15; color: var(--moss-deep); }
+.packet h2 { font-size: clamp(1.3rem, 1.15rem + .6vw, 1.6rem); line-height: 1.15; color: var(--moss-deep); text-wrap: balance; }
 .tag { min-height: 2.6rem; padding: .3rem 1rem .4rem; font-size: 1rem; white-space: nowrap; }
 .back { max-width: 36rem; margin-top: 1rem; padding-top: .9rem; border-top: 2px dashed color-mix(in srgb, var(--brown) 55%, transparent); }
 .back > * + * { margin-top: .7rem; }

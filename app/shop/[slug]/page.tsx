@@ -5,6 +5,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { products } from "@/content/products";
 import { shop } from "@/content/shop";
+import { canBuy } from "@/lib/cart";
+import { AddToCart } from "@/components/AddToCart";
 import { Pages } from "./Pages";
 import s from "./product.module.css";
 
@@ -28,7 +30,8 @@ export default async function Product({ params }: PageProps<"/shop/[slug]">) {
   const p = await find(params);
   const words = shop.product;
   const kind = words[p.kind];
-  const state = p.status === "coming-soon" && (
+  // Not for sale (still being made, or checkout not connected yet): say so, never show a buy button.
+  const state = canBuy(p) ? <AddToCart slug={p.slug} digital={p.kind === "digital"} /> : (
     <div className={s.state}><span className="tab-pencil">{shop.soon}</span><p>{kind.soonNote}</p></div>
   );
   return (

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { categories, products } from "@/content/products";
 import { shop } from "@/content/shop";
 import { searchShop } from "@/lib/shop";
+import { canBuy } from "@/lib/cart";
 import s from "./shop.module.css";
 
 export const metadata: Metadata = { title: shop.title, description: shop.description };
@@ -64,7 +65,7 @@ export default async function Shop({ searchParams }: PageProps<"/shop">) {
                       <h3><Link href={`/shop/${p.slug}`}>{p.name}</Link></h3>
                       <p className={s.price}>{money.format(p.price)}</p>
                       <p>Ages {p.ages}</p>
-                      {p.status === "coming-soon" && <span className="tab-pencil">{shop.soon}</span>}
+                      {!canBuy(p) && <span className="tab-pencil">{shop.soon}</span>}
                       {p.status === "coming-soon" && <p className={s.note}>{shop.mockup}</p>}
                     </div>
                   </article>

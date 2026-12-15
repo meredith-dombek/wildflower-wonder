@@ -125,3 +125,29 @@ until kits exist. Business email: owner hasn't made one yet; Contact stays penci
 **Decision:** Contact shows `wildflowerandwonder1@gmail.com` (owner's new business Gmail, written lowercase) as a
 mailto link. Plan: switch to hello@<domain>, forwarded to it, when the domain is bought (Step 7).
 **Why:** the owner created it on 2026-12-14; it supersedes "Business email: owner hasn't made one yet" above.
+
+## 2026-12-14 — Cart: on the device, only things really for sale
+**Decision:** The cart is kept in the browser's localStorage as `{ slug, qty }` only; names and prices always come from
+`content/products.ts`. Every load and change goes through `normalize` (`lib/cart.ts`, tested): unknown or not-for-sale
+products drop out, duplicates merge, a download is 1, a kit 1–10. "For sale" is `canBuy` = `status: "available"` AND
+`checkoutConnected`, which is `false` until Step 5 connects payment and delivery. So today no "Add to cart" button or
+header Cart link shows, and `/cart` (noindex) says nothing can be bought yet. No checkout button: that is Step 5.
+**Why:** the brief's rule that nothing may look purchasable until file, payment and delivery work; a stored price or
+product can't be trusted, so the device holds only what to look up.
+
+## 2026-12-14 — Free lesson plan: a week of scavenger walks
+**Decision:** `/free/lesson-plan` (words in `content/lesson.ts`) is a seed-packet page: five day packets (Monday to
+Friday, 15–20 minutes each) that turn over to show time, materials, steps and a "With a group" tip; Monday starts open.
+It ends with what children practice, a safety note and a link back. The Free activities page links to it with a painted
+packet. Not in the top menu. Packet titles now use `text-wrap: balance`.
+**Why:** the owner chose a free page, a nature scavenger walk theme, a week of short lessons, written for parents and
+teachers both, on its own page linked from Free (2026-12-14). The lesson text is the agent's draft for the owner to review.
+
+## 2026-12-14 — Lesson plans: one page per plan, linked from each free activity
+**Decision:** Supersedes the address and file in the entry above. All lesson plans live in `content/lessons.ts` (a list)
+and share one page, `/free/lessons/<slug>` (built per plan; unknown slugs 404). Four exist: scavenger-walks (own
+packet on Free), colors, leaves, listening (each linked from its free activity's packet by `activity:` name). A
+week each, same shape. `lib/lessons.test.mjs` checks unique slugs, that `activity` names a real free activity, that
+every plan is reachable from Free, and that every painting exists. The nine pack-page plans wait for the pack.
+**Why:** the owner asked for a lesson plan per activity, chose all of them and the week format (2026-12-14). Lesson
+texts are the agent's drafts for the owner to review.

@@ -37,6 +37,8 @@ the child. Physical kits later ship to the buyer. The business is in Boise, Idah
 proprietorship.
 
 ## Capabilities and Constraints
+- Planned (owner, 2026-12-15): a monthly lesson-plan membership, with some lesson plans free as samples.
+  The owner writes lesson plans in an admin form.
 - Sells digital downloads now; physical craft kits later. New products must be addable without
   rebuilding the site.
 - Shop categories: Digital Downloads, Nature Crafts, Seasonal Activities, Activity Bundles,

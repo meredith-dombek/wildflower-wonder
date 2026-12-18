@@ -1,31 +1,32 @@
 # Session handoff
 
-**Updated:** 2026-12-14 · **Branch:** main, 2 commits ahead of GitHub, not pushed
+**Updated:** 2026-12-15 · **Branch:** main; nothing committed since ce295b1 (Stripe, admin, lesson plans and this plan all uncommitted)
 
 ## Just done
-- PLAN Step 4 cart `[x]`. `lib/cart.ts` (pure, `normalize` + `canBuy`, 7 tests in `lib/cart.test.mjs`),
-  `components/useCart.ts` (localStorage store, cross-tab), `AddToCart.tsx`, `CartView.tsx`, `Cart.module.css`,
-  `app/cart/page.tsx` (noindex), words in `content/cart.ts`. Product page and shop use `canBuy` for "Coming soon".
-- Header Cart chip shows only when the cart holds something.
-- Verified in Chrome (puppeteer, scratchpad scripts) with sales switched on temporarily: add, reload persists, tampered
-  storage ignored, remove, no header overlap at 320/390/820. Switched back off; `git diff content/products.ts` is clean.
-- Lesson plans (added to PLAN Step 3 at the owner's request): four weeks in `content/lessons.ts`
-  (scavenger-walks, colors, leaves, listening), one page `app/free/lessons/[slug]`; old `/free/lesson-plan` removed.
-  Free page links each activity to its week. `lib/lessons.test.mjs` (4 tests, proven to catch a misnamed activity).
-  Screenshots checked. All lesson texts are drafts the owner hasn't reviewed yet.
+- Planning only, no code. The owner wants Brightwheel-style lesson building: a signed-in admin, a monthly
+  membership with a growing library of lesson plans, and some plans free as samples.
+- Wrote it up as `PLAN.md` Step 8 (8 items, in build order), a decision in `docs/decisions.md`
+  ("monthly membership with free samples") and a "Planned" line in `PRODUCT.md`.
+- Then added to Step 8: Draft / Free / Members-only status with a Preview button, and lesson labels with visitor
+  filters (decision "Lesson plan status, preview and labels"). No gender label (reason in decisions).
+- Split Step 8's member items into three: sign-in + "My membership" profile, Stripe subscriptions (webhook),
+  and the members-only lock with tests. Sign-in: leaning Clerk free plan, Better Auth fallback; confirm price and terms in that session.
+- Checked Keystatic 0.6.10: it has `previewUrl`, "Duplicate entry" and keeps unsaved work in the browser.
 
 ## Current state
-- `checkoutConnected = false`, so visitors see no cart and `/cart` says nothing can be bought yet.
-- `npm run check` and `npm run typecheck` pass. All committed (17 tests pass); main is 2 commits ahead of GitHub, not pushed.
+- Admin form exists at /keystatic (dev only, no login). Stripe checkout still paused `[~]` (needs the owner's test key).
+- Membership is a plan, not built. Nothing on the site mentions it yet.
 
 ## Next step
-- Owner reads the four lesson plans and says what to change. Pack-page lesson plans wait for the finished pack.
-- Owner pushes when ready (`git push`). Step 5 (Stripe Checkout, delivery) needs accounts; it flips `checkoutConnected`.
+- Owner says "save it" to commit the earlier work and this plan.
+- Then the owner picks the next item. Buildable now: Step 8 "Richer lesson form" (free writing box, photo
+  uploads, add-your-own blocks; the four existing plans must still look the same), then Status/Preview, then
+  labels. One item per session. Load Impeccable first.
 
 ## Watch out for
-- Kit quantity picker is untested in a browser (no physical product exists); logic is unit-tested.
-- Home's meadow is 27px too wide at 320px (pre-existing, `Meadow` slots).
-- Pre-existing hydration warning ("1 Issue" badge in dev) from `next/image` loading. Not fixed.
-- Kit shipping is still "not decided"; a public mailto address will draw some spam (contact form is Step 6).
-- `stripe` is already in package.json dependencies but unused. `.impeccable/design.json` is still stale.
-- The repo is public: make it private before any paid PDF is added.
+- Members-only plans must never sit in a public repo or `public/`; the repo is public today.
+- No membership price, policy or "join" button until the owner decides them and Stripe subscriptions really work.
+- Member accounts are grown-ups only; collect no child data. Members sign in by Google or emailed code, no passwords.
+- Never Read/Edit `.env*`. `npm install` prunes puppeteer-core: reinstall with `npm install --no-save puppeteer-core`.
+- Netlify Free: each publish costs ~15 of 300 monthly credits; plan admin saves (Keystatic GitHub mode) so drafts do not each trigger a publish.
+- Owner's pronouns aren't stated: write "the owner".

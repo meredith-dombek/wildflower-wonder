@@ -1,14 +1,34 @@
 "use client";
 import Link from "next/link";
+import { useState } from "react";
 import { cart } from "@/content/cart";
+import { checkout } from "@/content/checkout";
 import { products } from "@/content/products";
-import { totalCents } from "@/lib/cart";
+import { totalCents, type CartLine } from "@/lib/cart";
 import { Packet, PacketPage } from "./Packets";
 import { useCart } from "./useCart";
 import s from "./Cart.module.css";
 
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 const KIT_CHOICES = Array.from({ length: 10 }, (_, i) => i + 1); // matches the cart's limit for a kit
+
+// Sends the cart to the server, which opens Stripe's payment page; it says so plainly if that fails.
+function CheckOut({ lines }: { lines: CartLine[] }) {
+  const [state, setState] = useState<"idle" | "going" | "failed">("idle");
+  async function go() {
+    setState("going");
+    const res = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lines }) }).catch(() => null);
+    const url = res?.ok ? ((await res.json()) as { url?: string }).url : undefined;
+    if (url) window.location.assign(url);
+    else setState("failed");
+  }
+  return (
+    <div className={s.pay}>
+      <button type="button" className="tab" onClick={go} disabled={state === "going"}>{state === "going" ? checkout.going : checkout.button}</button>
+      <p role="status">{state === "failed" ? checkout.failed : checkout.note}</p>
+    </div>
+  );
+}
 
 export function CartView() {
   const { lines, forSale, setQty, remove } = useCart();
@@ -46,6 +66,7 @@ export function CartView() {
             })}
           </ul>
           <p className={s.total}>{cart.total} <span>{money.format(totalCents(lines, forSale) / 100)}</span></p>
+          <CheckOut lines={lines} />
         </Packet>
       )}
     </PacketPage>

@@ -1,0 +1,107 @@
+{
+  "title": "A week of listening",
+  "date": "2026-12-14",
+  "intro": "A free lesson plan for ages 3–6 that grows out of one quiet minute: five short lessons about the sounds outside, one a day. For a parent at home or a teacher with a group.",
+  "art": "bird",
+  "activity": "One quiet minute",
+  "days": [
+    {
+      "day": "Monday",
+      "name": "one quiet minute",
+      "time": "10 minutes",
+      "need": "A spot to sit outside",
+      "art": "bird",
+      "areas": [
+        "Senses",
+        "Math",
+        "Feelings & friends"
+      ],
+      "goal": "sit still for a minute and count the sounds they hear",
+      "steps": [
+        "Sit down together and close your eyes, or look at the ground.",
+        "Stay as still and quiet as you can for one minute.",
+        "Hold up a finger for each sound you hear.",
+        "Open your eyes. Count your fingers and tell each other what you heard."
+      ],
+      "group": "Have children keep their sounds a secret until the minute is over, then share."
+    },
+    {
+      "day": "Tuesday",
+      "name": "near and far",
+      "time": "15 minutes",
+      "need": "A spot to sit outside",
+      "art": "squirrel",
+      "areas": [
+        "Senses",
+        "Science & nature"
+      ],
+      "goal": "point to sounds and tell near from far",
+      "steps": [
+        "Sit quietly for one minute and listen.",
+        "When you hear a sound, point to where it’s coming from.",
+        "Is it near or far away? Say “near” or “far” in a whisper.",
+        "Ask: was the closest sound loud or quiet?"
+      ],
+      "group": "Everyone points at the same time, then checks if they all pointed the same way."
+    },
+    {
+      "day": "Wednesday",
+      "name": "loud and soft",
+      "time": "15 minutes",
+      "need": "Nothing extra",
+      "art": "bee",
+      "areas": [
+        "Senses",
+        "Language"
+      ],
+      "goal": "tell loud from soft and copy sounds with their voice",
+      "steps": [
+        "Go outside and listen for the loudest sound you can hear.",
+        "Then listen for the softest sound you can hear.",
+        "Copy each sound with your voice: a loud one, then a soft one.",
+        "Back inside, ask: which sound was your favorite to copy?"
+      ],
+      "group": "Take turns copying a sound while the others guess what it was."
+    },
+    {
+      "day": "Thursday",
+      "name": "sound map",
+      "time": "20 minutes",
+      "need": "Paper and a crayon",
+      "art": "rabbit",
+      "areas": [
+        "Senses",
+        "Art"
+      ],
+      "goal": "draw where sounds come from on a simple map",
+      "steps": [
+        "Sit outside and draw a dot in the middle of your paper. That dot is you.",
+        "When you hear a sound, draw a little mark on the paper where it came from.",
+        "A bird above? Draw it at the top. A car behind you? Draw it at the bottom.",
+        "Back inside, tell the story of your map."
+      ],
+      "group": "Compare maps: did everyone hear the same sounds in the same places?"
+    },
+    {
+      "day": "Friday",
+      "name": "a new spot",
+      "time": "15 minutes",
+      "need": "A new spot to sit outside",
+      "art": "snail",
+      "areas": [
+        "Senses",
+        "Language"
+      ],
+      "goal": "compare the sounds in a new place with Monday’s",
+      "steps": [
+        "Pick a new place to listen: under a tree, by a garden, near a fence.",
+        "Sit for one quiet minute and count the sounds.",
+        "Were they the same as Monday’s, or different?",
+        "Ask: where would you like to listen next time?"
+      ],
+      "group": "Vote together on the new listening spot before you go."
+    }
+  ],
+  "practice": "Sitting still, listening closely, telling near from far and loud from soft, and showing what they heard.",
+  "care": "Stay close by while children explore, and choose listening spots away from traffic."
+}

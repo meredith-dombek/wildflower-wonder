@@ -26,8 +26,9 @@ terminal and press **Control + C**. Only you can see this preview.
 | About page | `content/about.ts` |
 | FAQ questions and answers | `content/faq.ts` |
 | Free activities | `content/free.ts` |
-| Free lesson plans (scavenger walks, colors, leaves, listening): each is one `{ slug: ... }` block. Copy a block to add one; `activity:` must match a free activity's name exactly, or its link won't show (`npm test` warns you) | `content/lessons.ts` |
+| Free lesson plans: write them in the form (see "Write a new lesson plan" below). Only the words around them ("See the week", "Things you need") are here | `content/lessons.ts` |
 | Contact page | `content/contact.ts` |
+| Checkout and thank-you page words ("Check out", "Thank you!", the download note) | `content/checkout.ts` |
 | Cart words ("Add to cart", "Your cart", the empty-cart note). The cart only appears once something can really be bought | `content/cart.ts` |
 | "Page not found" page (shown for a wrong or mistyped address) | `content/notfound.ts` |
 
@@ -35,6 +36,27 @@ Change only what is between the quote marks, then save. Keep the quote marks and
 If the page shows an error, press **Command + Z** until it goes away.
 
 The large "Wildflower & Wonder" lettering at the top of Home is a picture, so it doesn't change with the words.
+
+## Write a new lesson plan
+
+You write lesson plans in a form, with no code.
+
+1. Start the preview (see "See the site on your computer").
+2. In your browser, go to `http://localhost:3000/keystatic`.
+3. Click **Lesson plans**, then **Add**.
+4. Fill in the form. Each box says what it is for. Under **Days**, click **Add** once for each day, then fill in
+   that day's name, its learning areas (tick one or more), what children will do ("Children will…"), the steps and
+   the note for a group. Click **Done** to close the day.
+5. Click **Create** (or **Save** when you change one you already made).
+6. Open `http://localhost:3000/free/lessons` to see it. The newest date shows first.
+7. Tell Claude "save it" so the new lesson plan is kept and goes online with the next update.
+
+Each lesson plan's page ends with "The week on one page": the whole week in a table, with a **Print the week**
+button. Only that table prints, on one sheet, for a classroom wall or to send home to families.
+
+To fix a lesson plan, open it from the same list and change it. To remove one, open it and click the trash can.
+
+The form works only on your own computer for now. Once the site is published (Step 7), we can make it work online too.
 
 ## Your story, your email and your policies
 
@@ -116,4 +138,33 @@ format and the names of what's inside. There's nothing to set up: new products a
 
 ## Never put a paid PDF in the "public" folder
 
-Anyone can download anything in that folder. Paid files get their own private place in the checkout step.
+Anyone can download anything in that folder. Paid PDFs go in `private/downloads` instead (see the next chapter).
+
+## Payments: set up Stripe (test mode first)
+
+Stripe takes the card payment on its own secure page. Test mode uses pretend money and fake card numbers, so you
+can try a whole purchase before anything is real.
+
+1. Go to **stripe.com** and sign up with your business email. Confirm the email Stripe sends you.
+2. In the Stripe Dashboard, make sure **test mode** is on (Stripe may call it a **sandbox**). You don't need to give
+   business or bank details for test mode.
+3. Open **Developers → API keys**. Next to **Secret key** (it starts with `sk_test_`), click **Reveal** and copy it.
+4. In VS Code, in the `wildflower-wonder` folder, make a new file named exactly `.env.local`. Put this one line in it,
+   with your key after the `=` and no spaces, then save:
+
+   ```
+   STRIPE_SECRET_KEY=sk_test_paste-your-key-here
+   ```
+
+   This file is private: git never saves it, and it never goes to GitHub. **Never paste the key in a chat, an email or
+   anywhere else**, not even to Claude. If it ever leaks, roll it (make a new one) under Developers → API keys.
+5. Restart your preview: click in the terminal where it runs, press **Ctrl+C**, then run `npm run dev` again.
+6. Tell Claude "the Stripe key is in". Claude then tries a whole test purchase with a dummy PDF and Stripe's test card.
+
+**When is a pack really for sale?** Only when all three are true: its `status` is `"available"` in
+`content/products.ts`, Stripe is connected, and its finished PDF is saved as `private/downloads/<its slug>.pdf`
+(for the first pack: `private/downloads/my-little-nature-explorer-pack.pdf`). Until then the shop keeps saying
+"Coming soon". Buyers download from the thank-you page for 30 days.
+
+**Before the first real sale:** make the GitHub repository private (the PDF can't be saved to git before that), switch
+to Stripe's live keys, and publish the site (Step 7). Claude will walk you through each.

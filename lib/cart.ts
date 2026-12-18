@@ -3,11 +3,14 @@ import type { Product } from "@/content/products";
 // What the visitor's device keeps: which product and how many. Names and prices always come from content/products.ts.
 export type CartLine = { slug: string; qty: number };
 
-// shortcut: nothing can be bought until Step 5 connects payment and delivery; that step replaces this with the real check.
-export const checkoutConnected = false;
+// Both are set when the site is built (next.config.ts): Stripe keys are present, and which PDFs are in private/downloads.
+export const checkoutConnected = process.env.CHECKOUT_CONNECTED === "yes";
+const downloadFiles = (process.env.DOWNLOAD_FILES ?? "").split(",");
 
-// For sale = marked available AND checkout really works. Anything else never reaches the cart.
-export const canBuy = (p: Product) => p.status === "available" && checkoutConnected;
+// For sale = marked available, payment connected, and (for a download) its real file is there to deliver.
+// Kits in a box wait for shipping (the next Step 5 item), so they are never for sale yet.
+export const canBuy = (p: Product) =>
+  p.status === "available" && checkoutConnected && p.kind === "digital" && downloadFiles.includes(p.slug);
 
 const MAX_KITS = 10; // a download is always 1; a kit in a box up to this many
 

@@ -1,0 +1,107 @@
+{
+  "title": "A week of leaves",
+  "date": "2026-12-14",
+  "intro": "A free lesson plan for ages 3–6 that grows out of leaf rubbings: five short lessons about leaves, one a day. For a parent at home or a teacher with a group.",
+  "art": "leaf",
+  "activity": "Leaf rubbings",
+  "days": [
+    {
+      "day": "Monday",
+      "name": "leaf collecting",
+      "time": "15 minutes",
+      "need": "A small bag",
+      "art": "leaf",
+      "areas": [
+        "Science & nature",
+        "Language"
+      ],
+      "goal": "find five different leaves and say how they differ",
+      "steps": [
+        "Explain the rule: we only pick up leaves that have already fallen.",
+        "Walk and collect five fallen leaves that look different from each other.",
+        "Back inside, lay them out. How are they different: color, shape, size?",
+        "Keep the leaves for the rest of the week."
+      ],
+      "group": "Ask each child to find one leaf no one else has, then look at them all together."
+    },
+    {
+      "day": "Tuesday",
+      "name": "big and small",
+      "time": "15 minutes",
+      "need": "Your leaves from Monday",
+      "art": "aspen",
+      "areas": [
+        "Math",
+        "Science & nature"
+      ],
+      "goal": "put leaves in order by size and measure them with a hand",
+      "steps": [
+        "Line your leaves up from smallest to biggest.",
+        "Measure each leaf with your hand. Is it bigger or smaller than your hand?",
+        "Go outside and find a leaf even bigger than your biggest one.",
+        "Then find one even smaller than your smallest one."
+      ],
+      "group": "Make one long class line of leaves from smallest to biggest."
+    },
+    {
+      "day": "Wednesday",
+      "name": "edges and lines",
+      "time": "15 minutes",
+      "need": "Your leaves; a magnifying glass is a bonus",
+      "art": "oak",
+      "areas": [
+        "Senses",
+        "Math",
+        "Science & nature"
+      ],
+      "goal": "feel leaf edges and sort leaves into two groups",
+      "steps": [
+        "Run a finger around the edge of each leaf. Is it smooth, bumpy or pointy?",
+        "Turn a leaf over and find its lines. Trace them with your finger.",
+        "Sort your leaves into two piles: smooth edges and bumpy or pointy edges.",
+        "Ask: which pile has more?"
+      ],
+      "group": "Pass leaves around a circle so each child can feel the different edges."
+    },
+    {
+      "day": "Thursday",
+      "name": "rubbing gallery",
+      "time": "20 minutes",
+      "need": "Your leaves, paper and crayons with wrappers peeled off",
+      "art": "fern",
+      "areas": [
+        "Art",
+        "Senses"
+      ],
+      "goal": "make leaf rubbings and match each leaf to its rubbing",
+      "steps": [
+        "Lay a leaf bumpy side up and put the paper on top.",
+        "Rub the long side of a crayon over it until the leaf’s lines appear.",
+        "Make a rubbing of each leaf, in a different color each time.",
+        "Mix up the leaves. Can you match each leaf to its rubbing?"
+      ],
+      "group": "Hang everyone’s rubbings together and play the matching game as a class."
+    },
+    {
+      "day": "Friday",
+      "name": "find the tree",
+      "time": "20 minutes",
+      "need": "Your favorite leaf from the week",
+      "art": "balsam",
+      "areas": [
+        "Science & nature",
+        "Feelings & friends"
+      ],
+      "goal": "match a leaf to the tree it came from",
+      "steps": [
+        "Take your favorite leaf outside.",
+        "Look up at the trees and bushes. Which one has leaves that look like yours?",
+        "When you find it, hold your leaf up to its leaves to compare.",
+        "Say thank you to the tree for its leaf."
+      ],
+      "group": "Walk as a group and stop at each tree a child thinks is a match."
+    }
+  ],
+  "practice": "Looking closely, comparing size and shape, sorting, counting, and matching a leaf to where it came from.",
+  "care": "Stay close by while children explore. Only collect leaves that have fallen, don’t put plants in mouths, and wash hands afterward."
+}

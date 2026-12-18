@@ -151,3 +151,70 @@ week each, same shape. `lib/lessons.test.mjs` checks unique slugs, that `activit
 every plan is reachable from Free, and that every painting exists. The nine pack-page plans wait for the pack.
 **Why:** the owner asked for a lesson plan per activity, chose all of them and the week format (2026-12-14). Lesson
 texts are the agent's drafts for the owner to review.
+
+## 2026-12-15 — Checkout and downloads: Stripe Checkout, no database
+**Decision:** Step 5's first item is split: payment + private downloads now; order email (Resend) waits for a domain,
+since Resend only emails customers from a verified domain. Payment is Stripe Checkout (hosted page; only the secret key
+`STRIPE_SECRET_KEY` in `.env.local` / the host). `POST /api/checkout` re-runs the cart's `normalize` and prices
+from content, then creates a Checkout Session with the bought slugs in its metadata. The Stripe session is the order
+record: `/thanks?session_id=` and `GET /api/download/<slug>?session=` both ask Stripe, and `downloadable`
+(`lib/orders.ts`, tested) allows only paid orders, only the slugs bought, for 30 days. Files live in
+`private/downloads/<slug>.pdf` (gitignored while the repo is public; bundled with the download route via
+`outputFileTracingIncludes`). `canBuy` now = available AND Stripe key present at build AND the PDF exists; kits stay
+unbuyable until shipping. No webhook yet (the email item adds one).
+**Why:** smallest setup a beginner can run: one key, no database, nothing to keep in sync. Trade-off: a download link
+works for anyone who has it, for 30 days; fine for a $6.99 printable. Supersedes the "checkoutConnected = false" detail
+of the 2026-12-14 cart entry.
+
+## 2026-12-15 — Lesson plans written in a form (Keystatic)
+**Decision:** the owner writes lesson plans in Keystatic's form at `/keystatic`. Each lesson plan is one JSON file in
+`content/lesson-plans/`, read with Keystatic's reader (`lib/lessons.ts`); `content/lessons.ts` keeps only the words
+around them. Pages: `/free/lessons` (all lesson plans, newest date first) and `/free/lessons/<slug>`; the old single
+`/free/lesson-plan` page is gone. The form runs only under `npm run dev` (local storage: it saves files on the owner's
+computer); in the built site `/keystatic` and its API return 404. Paintings and the free-activity link are dropdowns,
+so a typo can't break a page; `npm test` checks every file.
+**Why:** a weekly writing habit needs a form, not code. Keystatic saves plain files in the repo: no database, no
+account, nothing to host. Trade-off: the owner writes on their own computer and asks for a commit to publish. At
+Step 7, Keystatic's GitHub mode can make the form work online. Supersedes the "lesson plans live in
+`content/lessons.ts`" detail of the 2026-12-14 lesson plan entry.
+
+## 2026-12-15 — Lesson plans borrow Brightwheel's planning ideas, not its accounts
+**Decision:** each lesson day carries learning areas (a fixed list in `keystatic.config.ts` `AREAS`: Science & nature,
+Math, Language, Art, Movement, Senses, Feelings & friends) and a "Children will…" goal. Each lesson plan page ends
+with a printable "week on one page" table; the list page shows which areas each week covers. Brightwheel's family
+sharing becomes printing (no accounts, no messages). No claim of matching any state's learning standards.
+**Why:** those are the parts of Brightwheel's lesson planning that help a parent or teacher without logins or a
+database. Areas are a dropdown-style list so tags stay consistent; a day with none simply hides the line.
+
+## 2026-12-15: Lesson plans become a monthly membership with free samples
+**Decision (owner):** a monthly membership opens a growing library of new lesson plans; some lesson plans stay free
+for everyone as samples. The owner writes them in the admin form, which gets a free writing box, own
+photo uploads and add-your-own blocks. Built in the order in `PLAN.md` Step 8: the richer form first (works now),
+then the free or members-only switch, then online admin sign-in, member sign-in and Stripe subscriptions after
+checkout and hosting exist. The sign-in service for members is chosen when that item starts.
+**Why:** recurring income fits the $500–$1,000 a month goal better than one-off $7 downloads, and free samples show
+families what they'd get. Members-only plans need a private repo and a server check, because anything in a public
+repo or `public/` can be read by anyone. Until membership works, members-only plans show only as pencil-outline
+previews (the site's "not yet available" language) with nothing to buy.
+
+## 2026-12-15: Lesson plan status, preview and labels (planned)
+**Decision:** each lesson plan gets one Status: Draft, Free or Members-only. Drafts never reach the site; the form's
+Preview button (Keystatic `previewUrl`) shows the real page with a draft ribbon. Lesson plans also get labels for
+activity type, theme, indoors/outdoors, season, ages, group size, prep time and mess level, plus a packet color
+from the five brand colors; visitors filter by them. The option lists live in `content/lesson-labels.ts`, where
+the owner edits. No gender label: nature activities are for every child, and labelling them by gender could make
+families feel left out. Themes (bugs, birds, flowers…) let children's interests lead instead. Revisit only if the owner asks.
+**Why:** one Status field covers draft, preview and publish-to-whom without a second system. Keystatic already
+keeps unsaved work in the browser and can duplicate an entry, so those need only explaining. Labels in `content/`
+keep the owner's rule that everything they edit lives there.
+
+## 2026-12-15: Membership without a database of our own (planned)
+**Decision:** lesson plans stay files in the repo (Keystatic); member accounts and profile details (name, parent /
+teacher / homeschool) live in Clerk; payments and subscriptions live in Stripe. Stripe's webhook copies each
+member's status onto their Clerk account, and the members-only lock reads it from there.
+**Why:** each piece already keeps its own records safely, so there is nothing for the owner to back up or run.
+**Revisit when:** members need to keep things on the site (saved favorites, progress, notes), the catalog grows
+past what a quick build handles, or reporting needs more than the Clerk and Stripe dashboards. Then add a hosted
+Postgres database, checking price and terms at the time. Leaning Neon's own free plan (checked 2026-12-15: about 1 GB a
+project, sleeps when idle) rather than Netlify DB (also Neon, but it draws on the same credits as the site); either
+way the data is outside the host, so changing hosts later leaves it in place.

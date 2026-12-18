@@ -12,6 +12,11 @@
 .total { display: flex; justify-content: space-between; padding-top: .4rem; font-family: var(--font-display), Georgia, serif; font-size: clamp(1.2rem, 1.1rem + .4vw, 1.4rem); color: var(--moss-deep); }
 .total span { font-variant-numeric: tabular-nums; }
 
+/* Check out: the rose tab, with a line under it that says what happens next (or what went wrong). */
+.pay { display: grid; justify-items: start; gap: .7rem; padding-top: .8rem; }
+.pay p { font-size: 1rem; color: var(--brown); }
+.pay :global(.tab):disabled { opacity: .75; cursor: progress; transform: none; }
+
 .add { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
 .add p { font-weight: 700; color: var(--moss-deep); }
 .add p:empty { display: none; }

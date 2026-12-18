@@ -38,3 +38,13 @@ a:hover { text-decoration-thickness: .16em; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* The admin page (/keystatic) draws its own screen: the site's header, footer and paper step aside there. */
+body:has([data-admin]) { background: #fff; }
+body:has([data-admin]) :is(.skip, body > header, body > footer) { display: none; }
+
+/* Printing a page that marks a part with data-print (a lesson plan's week): only that part goes on paper. */
+@media print {
+  body:has([data-print]) { background: none; }
+  body:has([data-print]) :is(.skip, body > header, body > footer, main > :not([data-print])) { display: none; }
+}

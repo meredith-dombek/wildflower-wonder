@@ -182,7 +182,11 @@ Corners are uneven, as if cut by hand: each box mixes four of the `cut-*` steps,
   tan washi tape at a small tilt, sides alternating. A fact the owner hasn't decided (kit shipping) is a dashed pencil note.
 - **Page list**: a pencil circle per page beside the journal that colors in rose once the reader reaches that page.
   On a phone it becomes a small row of dots stuck to the bottom of the screen. Without scroll timelines the circles stay pencil.
-- **Seed packet** (`components/Packets.tsx`): About, FAQ, Free activities, the free lesson plan, Contact and the 404 page. The title sits on the cream sky;
+- **Week sheet** (`app/free/lessons/[slug]/week.module.css`): under a lesson plan's packets, one paper sheet taped
+  over the sage band's bottom edge (tan washi tape, a slight tilt): the week as a table, days in rose Caprasimo, dashed
+  brown rules between days. On a phone each day stacks with its labels. In print only the sheet goes on paper, flat,
+  with the lesson plan's name on top (`data-print`, globals.css).
+- **Seed packet** (`components/Packets.tsx`): About, FAQ, Free activities, the lesson plans list and each lesson plan, Contact and the 404 page. The title sits on the cream sky;
   the packets stand in the sage band, the first row rising over its scissor edge. A packet is paper, tan-pale or
   rose-pale stock with a darker folded flap on top, a painted piece, a Caprasimo title and its words below a dashed rule.
   Widths, stocks and tilts vary; the first packet leads, wider. On FAQ and Free a packet turns over (`<details>`): it
@@ -194,6 +198,9 @@ Corners are uneven, as if cut by hand: each box mixes four of the `cut-*` steps,
   item (name, amount for kits, price, Remove) above a Caprasimo total; empty is a pencil packet. "Add to cart" is a rose
   `.tab`. The header shows a tan "Cart" chip with a rose count only while the cart holds something; below 380px the
   daisy beside the name steps aside to make room.
+- **Checkout and thank-you**: "Check out" is a rose `.tab` under the cart total with a brown status line below it
+  (what happens next, or the failure). The thank-you page is a wide painted packet of rose download tabs; an order
+  still processing or not found is a pencil packet with a tab ("Processing", "Not found") and the contact email.
 - **Viewer**: a page lifted off the journal over the meadow dimmed to moss, with Previous, Next and Close; arrow keys
   step, Esc closes and returns to the last page viewed. Items without a picture are skipped.
 

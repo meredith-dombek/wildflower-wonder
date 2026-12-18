@@ -39,5 +39,6 @@ export function useCart() {
     add: (slug: string) => write(add(read(), slug, forSale)),
     setQty: (slug: string, qty: number) => write(setQty(read(), slug, qty, forSale)),
     remove: (slug: string) => write(remove(read(), slug)),
+    clear: () => write([]),
   };
 }

@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Packet, PacketPage } from "@/components/Packets";
 import { free } from "@/content/free";
-import { lessons, lessonWords } from "@/content/lessons";
+import { lessonWords } from "@/content/lessons";
+import { allLessons } from "@/lib/lessons";
 
 export const metadata: Metadata = { title: "Free activities", description: free.description };
 
-const lessonFor = (activity: string) => lessons.find((l) => l.activity === activity);
-const ownPackets = lessons.filter((l) => l.linkFromFree); // lesson plans with a packet of their own here
-
-export default function Free() {
+export default async function Free() {
+  const lessons = await allLessons();
+  const lessonFor = (activity: string) => lessons.find((l) => l.activity === activity); // newest first, so the newest week wins
+  const n = free.activities.length;
   return (
     <PacketPage title={free.title} intro={free.intro} after={<p>{free.care}</p>}>
       {free.activities.map((a, i) => {
@@ -22,13 +23,13 @@ export default function Free() {
           </Packet>
         );
       })}
-      {ownPackets.map((l, i) => (
-        <Packet key={l.slug} i={free.activities.length + i} title={l.linkFromFree!.name} art={l.linkFromFree!.art}>
-          <p>{l.linkFromFree!.text}</p>
-          <Link className="link" href={`/free/lessons/${l.slug}`}>{l.linkFromFree!.link}</Link>
+      {lessons.length > 0 && (
+        <Packet i={n} title={lessonWords.onFree.name} art={lessonWords.onFree.art}>
+          <p>{lessonWords.onFree.text}</p>
+          <Link className="link" href="/free/lessons">{lessonWords.onFree.link}</Link>
         </Packet>
-      ))}
-      <Packet i={free.activities.length + ownPackets.length} title={free.printables.name} art="butterfly" pencil tag={free.printables.soon}>
+      )}
+      <Packet i={n + 1} title={free.printables.name} art="butterfly" pencil tag={free.printables.soon}>
         <p>{free.printables.text}</p>
       </Packet>
     </PacketPage>

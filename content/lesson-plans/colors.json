@@ -1,0 +1,108 @@
+{
+  "title": "A week of colors",
+  "date": "2026-12-14",
+  "intro": "A free lesson plan for ages 3–6 that grows out of the five-color walk: five short outdoor lessons about color, one a day. For a parent at home or a teacher with a group.",
+  "art": "poppy",
+  "activity": "The five-color walk",
+  "days": [
+    {
+      "day": "Monday",
+      "name": "one-color hunt",
+      "time": "15 minutes",
+      "need": "Nothing but your eyes",
+      "art": "poppy",
+      "areas": [
+        "Science & nature",
+        "Math",
+        "Language"
+      ],
+      "goal": "find things of one color and count them out loud",
+      "steps": [
+        "Let your child choose one color for today.",
+        "Walk slowly and find as many things of that color as you can: petals, leaves, a door, a car.",
+        "Count each one out loud as you find it.",
+        "Back inside, ask: was your color easy or hard to find outside?"
+      ],
+      "group": "Give each small group a different color, then compare whose color showed up most."
+    },
+    {
+      "day": "Tuesday",
+      "name": "crayon match",
+      "time": "15 minutes",
+      "need": "Three or four crayons",
+      "art": "coneflower",
+      "areas": [
+        "Science & nature",
+        "Art"
+      ],
+      "goal": "match crayon colors to colors in nature",
+      "steps": [
+        "Pick three or four crayons and take them outside.",
+        "Hold a crayon next to a flower, a leaf or a stone. Is it the same color?",
+        "Keep looking until each crayon has a match from nature.",
+        "Back inside, ask: which match was closest?"
+      ],
+      "group": "Hand each child one crayon and let them hunt for its match, then show the class."
+    },
+    {
+      "day": "Wednesday",
+      "name": "light and dark",
+      "time": "20 minutes",
+      "need": "Nothing extra",
+      "art": "fern",
+      "areas": [
+        "Science & nature",
+        "Math"
+      ],
+      "goal": "see light and dark greens and put leaves in order",
+      "steps": [
+        "Look closely at green things outside: grass, leaves, moss, a pine tree.",
+        "Find one green that is light and one that is dark.",
+        "Collect a few fallen leaves and line them up from lightest to darkest.",
+        "Back inside, ask: how many different greens did you find?"
+      ],
+      "group": "Lay everyone’s leaves in one long line from light to dark on the ground."
+    },
+    {
+      "day": "Thursday",
+      "name": "rainbow line",
+      "time": "20 minutes",
+      "need": "A small bag for collecting",
+      "art": "butterfly2",
+      "areas": [
+        "Science & nature",
+        "Art",
+        "Math"
+      ],
+      "goal": "gather fallen things and line them up in rainbow order",
+      "steps": [
+        "Remind everyone: we only collect things that have already fallen to the ground.",
+        "Gather small fallen treasures in as many colors as you can find.",
+        "Lay them on the ground in a line, like a rainbow: red, orange, yellow, green, blue, purple, brown.",
+        "Which colors were easy to find? Which were missing?"
+      ],
+      "group": "Build one big class rainbow, each child adding a treasure to the right color."
+    },
+    {
+      "day": "Friday",
+      "name": "my color story",
+      "time": "20 minutes",
+      "need": "Paper and crayons",
+      "art": "ladybug",
+      "areas": [
+        "Art",
+        "Language"
+      ],
+      "goal": "draw a favorite find and tell its story",
+      "steps": [
+        "Talk about the week: which colors did we find, and where?",
+        "Take one more short walk and choose a favorite colorful thing.",
+        "Back inside, draw it using the crayons that match its colors.",
+        "Tell each other about your drawing and where you found it."
+      ],
+      "group": "Hang the drawings together as a class color wall."
+    }
+  ],
+  "practice": "Naming and matching colors, counting, comparing light and dark, putting things in order, and drawing what they saw.",
+  "care": "Stay close by while children explore. Look at plants, mushrooms and bugs, but don’t pick or eat them, and wash hands after collecting."
+}

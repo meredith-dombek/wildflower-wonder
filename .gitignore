@@ -13,3 +13,5 @@ next-env.d.ts
 /todo.md
 /decisions.tsv
 .audit/
+# Paid PDFs. The repo is public: never commit these until it is private (see PLAN.md and docs/owner-guide.md).
+/private/
